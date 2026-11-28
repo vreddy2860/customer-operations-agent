@@ -17,17 +17,17 @@ The user's current instruction is to build a basic initial implementation quickl
 - A separate draft CRM-grounded Prompt Builder template.
 - An explicit Data 360 implementation plan and external-profile input CSV.
 
-## What remains after source publication
+## Progress after source publication
 
-1. Activate a free Developer Edition and authenticate it.
-2. Deploy the core source, assign permissions, seed data, and inspect the actual UI.
-3. Enable Agentforce, deploy/activate the employee agent, grant access, and exercise the chat integration.
-4. Publish and wire the grounded Prompt Builder template.
+1. **Complete:** free Developer Edition created and CLI authorized.
+2. **Deployed:** core source and permission set assigned; synthetic data seeded; console opened. UI journey verification remains pending.
+3. **Deployed and activated:** Agentforce/chat package installed, AI permission set assigned, and employee agent v1 published/active. Live chat verification remains pending.
+4. **Draft deployed:** preview, publish, and wire the grounded Prompt Builder template.
 5. Implement the Data 360 pipeline and scoped context adapter.
 6. Add meaningful Apex/LWC tests, permission checks, concurrency/replay tests, and state assertions once the user is ready for validation.
 7. Add repeatable agent evaluations, capture real results, and only then report measured outcomes.
 
-These are implementation milestones, not completed outcomes. Deployment errors may require adjustments to the new org's release and feature provisioning.
+Deployment and activation are recorded in [deployment status](DEPLOYMENT_STATUS.md). They establish installation, not end-to-end behavioral correctness. Other orgs may require adjustments for release and feature provisioning.
 
 ## Evaluation metrics
 

@@ -22,9 +22,12 @@ case "${1:-help}" in
   deploy) "$SUPPORT_SF" project deploy start --source-dir src-support --target-org "$SUPPORT_ORG" --test-level NoTestRun --wait 20 ;;
   seed) "$SUPPORT_SF" apex run --file scripts/support/seed.apex --target-org "$SUPPORT_ORG" ;;
   open) "$SUPPORT_SF" org open --target-org "$SUPPORT_ORG" --path lightning/n/Support_Console ;;
+  chat) "$SUPPORT_SF" org open --target-org "$SUPPORT_ORG" --path lightning/n/Support_Agent_Chat ;;
   deploy-ai) "$SUPPORT_SF" project deploy start --source-dir src-support-ai --target-org "$SUPPORT_ORG" --test-level NoTestRun --wait 20 ;;
+  publish-ai) node bin/publish-support-agent.mjs "$SUPPORT_SF" "$SUPPORT_ORG" ;;
+  activate-ai) "$SUPPORT_SF" agent activate --api-name Customer_Operations_Agent --target-org "$SUPPORT_ORG" ;;
   deploy-prompts) "$SUPPORT_SF" project deploy start --source-dir src-support-prompts --target-org "$SUPPORT_ORG" --test-level NoTestRun --wait 20 ;;
   permissions) "$SUPPORT_SF" org assign permset --name Customer_Operations_Support --target-org "$SUPPORT_ORG" ;;
   ai-permissions) "$SUPPORT_SF" org assign permset --name Customer_Operations_AI --target-org "$SUPPORT_ORG" ;;
-  *) echo 'Usage: ./bin/support {login|deploy|permissions|seed|open|deploy-ai|ai-permissions|deploy-prompts}' ;;
+  *) echo 'Usage: ./bin/support {login|deploy|permissions|seed|open|chat|deploy-ai|ai-permissions|publish-ai|activate-ai|deploy-prompts}' ;;
 esac

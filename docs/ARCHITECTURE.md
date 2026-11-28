@@ -72,7 +72,7 @@ The chat UI first creates a server-side conversation for an accessible case. The
 
 The selected case is included as agent context. Business actions independently validate the case ID they receive; they are allowed to access any case permitted to the operator. Strictly restricting every tool call to one conversation's selected case would need an additional server-issued action context contract. The final preview is still explicit about its target case.
 
-The bridge uses Salesforce's documented `generateAiAgentResponse` action version `1.1.0`. The optional UI renders returned text as text. It does not execute generated HTML. Session continuity, permissions, output format, and agent activation remain org-dependent and unverified. The first version disables duplicate UI submission; concurrent message turns from separate browser tabs are not serialized server-side.
+The bridge uses Salesforce's documented `generateAiAgentResponse` action version `1.1.0`. The optional UI renders returned text as text. It does not execute generated HTML. The agent has been published and activated in the current Developer Edition. Session continuity, runtime permissions, and actual conversation output remain unverified. The first version disables duplicate UI submission; concurrent message turns from separate browser tabs are not serialized server-side.
 
 ## Scope limits
 
@@ -85,4 +85,4 @@ The bridge uses Salesforce's documented `generateAiAgentResponse` action version
 - The demo permission set grants object edits used by user-mode DML. A production design should further restrict direct slot/appointment/handoff changes and apply reviewed service authority.
 - Prompt Builder is supplied as a draft asset. Agent use of the published prompt is a separate Builder configuration step.
 - Data 360 enrichment/retrieval is planned and not connected to Apex or the agent in this version.
-- No automated tests, security review, deployed-org evidence, or evaluation measurements yet.
+- Deployment/activation receipts exist for the current Developer Edition. Automated tests, security review, conversation runs, and evaluation measurements remain pending.

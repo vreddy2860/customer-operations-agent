@@ -33,7 +33,7 @@
   "sourceApiVersion": "68.0",
   "replacements": [
     {
-      "glob": "**/aiAuthoringBundles/**/*.agent",
+      "glob": "**/src-base/main/default/aiAuthoringBundles/**/*.agent",
       "stringToReplace": "%%PRONTO_PLACEHOLDER_AGENT_USERNAME%%",
       "replaceWithEnv": "PRONTO_AGENT_USERNAME"
     },

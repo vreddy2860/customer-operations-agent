@@ -63,9 +63,10 @@ start_agent support_router:
         availability:
             description: "Return actual future support slots in UTC."
             inputs:
-                caseId: string
+                caseId: object
                     description: "Exact case ID from a lookup result."
                     label: "caseId"
+                    complex_data_type_name: "lightning__recordIdType"
                     is_required: True
             outputs:
                 isSuccess: boolean
@@ -80,17 +81,19 @@ start_agent support_router:
         prepare:
             description: "Prepare an operation for operator review. Does not commit a business change."
             inputs:
-                caseId: string
+                caseId: object
                     description: "Exact selected case ID."
                     label: "caseId"
+                    complex_data_type_name: "lightning__recordIdType"
                     is_required: True
                 kind: string
                     description: "One of BOOK, NOTE, STATUS, HANDOFF."
                     label: "kind"
                     is_required: True
-                slotId: string
+                slotId: object
                     description: "Exact available slot ID for BOOK; empty otherwise."
                     label: "slotId"
+                    complex_data_type_name: "lightning__recordIdType"
                     is_required: False
                 value: string
                     description: "Note, handoff reason, or status; empty for BOOK."

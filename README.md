@@ -12,17 +12,17 @@ Built on [Salesforce Pronto](https://github.com/trailheadapps/pronto), with the 
 
 ## Implementation status
 
-This repository contains source code for an initial implementation. **It has not yet been deployed to a Salesforce org or tested.** Automated validation and evaluation are deferred for this first iteration.
+**Deployed to a free Salesforce Developer Edition on November 27, 2026.** The core app and chat package are deployed, synthetic demo data is loaded, and **Customer Operations Agent v1 is published and active**. The Prompt Builder template is deployed as a draft. Automated tests and live conversation/evaluation runs remain deferred. See [deployment status](docs/DEPLOYMENT_STATUS.md).
 
 | Area | In this repository | Needs an org / follow-up |
 | --- | --- | --- |
-| Customer and case context | Apex queries with explicit user mode; case selection in LWC | Deploy and assign permissions |
-| Support console | Northstar branding, case inbox, references, change previews, saved outcomes | Open in Salesforce Lightning |
-| Scheduling and CRM updates | Slots, appointments, notes, status changes, handoffs | Seed records and exercise in Developer Edition |
+| Customer and case context | Deployed Apex queries with explicit user mode; case selection in LWC | Exercise the user journey |
+| Support console | Deployed LWC; support permission set assigned | Open with `./bin/support open` |
+| Scheduling and CRM updates | Deployed services; synthetic cases, guides and slots loaded | Exercise booking/update/handoff behavior |
 | Operator confirmation | Pending operations, 15-minute expiry, owner checks, replay handling, case/slot locks | Runtime verification deferred |
-| Agentforce | Employee Agent Script, four typed Apex actions, optional Apex/LWC chat bridge | Enable Agentforce, deploy, activate, grant access |
+| Agentforce | Employee agent v1 published and active; chat deployed and permission set assigned | Open with `./bin/support chat`; runtime verification pending |
 | Flow | Autolaunched preparation flow with a fault path | Available to Flow Builder after core deploy |
-| Prompt Builder | Draft Flex template with case + CRM-guide inputs | Deploy separately, select available model, preview and publish |
+| Prompt Builder | Draft Flex template deployed with case + CRM-guide inputs | Preview, publish, and wire the template into the agent |
 | Data 360 | Synthetic external-profile CSV and [configuration plan](docs/DATA_360.md) | Ingestion, mappings, identity resolution, search/retriever, and integration are not implemented |
 | Evaluation | Future work described in [scope and roadmap](docs/PROJECT_SCOPE.md) | No evaluation runs or measured success percentages |
 
@@ -47,9 +47,12 @@ To add the agent after the core works:
 ```bash
 ./bin/support deploy-ai
 ./bin/support ai-permissions
+./bin/support publish-ai
+./bin/support activate-ai
+./bin/support chat
 ```
 
-Then activate **Customer Operations Agent** in Salesforce Setup and grant your user access. See [Agentforce setup](docs/AGENTFORCE.md) for chat, prompt setup, and troubleshooting.
+The publish helper temporarily selects the agent source package because Agentforce CLI resolves bundles in the default package. Grant agent access in Salesforce Setup if required by your org. See [Agentforce setup](docs/AGENTFORCE.md) for chat, prompt setup, and troubleshooting.
 
 ## Walk through the first scenario
 
@@ -86,4 +89,4 @@ This first version targets a learning Developer Edition and an admin/demo operat
 
 Based on [trailheadapps/pronto](https://github.com/trailheadapps/pronto), baseline `688614e240ce6f30740539ef0b438b4b724b0fba`. See [LICENSE.md](LICENSE.md), [attribution](docs/ATTRIBUTION.md), and the [preserved upstream README](docs/upstream/PRONTO_README.md). Original upstream CI workflows are archived under `docs/upstream/workflows/`; they require Salesforce-maintainer infrastructure and are not enabled for this customization.
 
-This is a learning implementation with synthetic data. No deployment, production usage, or 300-scenario/68%→89% evaluation result is claimed.
+This is a learning implementation with synthetic data. Deployment and activation are recorded above; no production usage or 300-scenario/68%→89% evaluation result is claimed.

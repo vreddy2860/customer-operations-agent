@@ -17,7 +17,7 @@
 - Updated project/package display names and default source package. Pronto remains available in the retained original packages.
 - Archived upstream workflows because they require maintainer runners, secrets, and Salesforce infrastructure. No replacement CI or evaluation results are claimed.
 
-No authorship of Salesforce's original source or managed agent platform is claimed. These changes are an AI-assisted learning implementation and have not been deployed or tested in a Salesforce org yet.
+No authorship of Salesforce's original source or managed agent platform is claimed. These changes are an AI-assisted learning implementation. The core, chat package, and draft prompt have been deployed to Developer Edition, and the employee agent is active. Automated tests and live conversation/evaluation runs have not been performed.
 
 ## References consulted
 

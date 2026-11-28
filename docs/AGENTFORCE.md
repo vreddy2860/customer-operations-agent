@@ -1,6 +1,6 @@
 # Agentforce and Prompt Builder setup
 
-Complete the [core app](START_HERE.md) first. You should be able to find a case and commit an operator-reviewed appointment before adding AI.
+The current learning org has the core and chat packages deployed, both custom permission sets assigned, and **Customer Operations Agent v1 active**. The prompt template is deployed as a draft; live conversational behavior has not been tested. For a fresh org, complete the [core app](START_HERE.md) first. You should be able to find a case and commit an operator-reviewed appointment before adding AI.
 
 ## Enable the free org features
 
@@ -16,11 +16,14 @@ The customization is an **employee** agent operating for authenticated support o
 ```bash
 ./bin/support deploy-ai
 ./bin/support ai-permissions
+./bin/support publish-ai
+./bin/support activate-ai
+./bin/support chat
 ```
 
-Open Agentforce Builder/Studio, find **Customer Operations Agent**, inspect the actions, and activate/publish a version. Grant your operator access using the agent access controls available in the org. The custom permission sets in this repository do not replace Salesforce's feature licenses, agent access, or built-in permission requirements.
+The publish helper temporarily selects `src-support-ai` as the default source package, invokes the CLI, and restores the original project configuration. Publishing compiles the bundle and creates the executable agent; deploying source alone does not perform that step. You can also open Agentforce Builder/Studio to inspect **Customer Operations Agent** and manage versions. Grant your operator access using the agent access controls available in the org. The custom permission sets in this repository do not replace Salesforce's feature licenses, agent access, or built-in permission requirements.
 
-The bundle uses the current Pronto Agent Script format and project API 68.0. If the org has not received that release or does not support this authoring format, keep the core deployed and create an employee agent in Builder with the four Apex actions below. This is a compatibility fallback, not evidence the bundled agent has deployed successfully.
+The bundle uses the current Pronto Agent Script format and project API 68.0. If the org has not received that release or does not support this authoring format, keep the core deployed and create an employee agent in Builder with the four Apex actions below. This is a compatibility fallback for other orgs; the bundled agent has been published successfully in the current learning org.
 
 | Agent action | Apex target | Meaning |
 | --- | --- | --- |
@@ -35,7 +38,7 @@ If creating the agent in Builder, use five topics: customer context, troubleshoo
 
 ## Open chat
 
-After the optional package is deployed, find **Support Agent Chat** in the Lightning navigation **All Items** list, or add that tab to the Customer Operations app with **Setup → App Manager → Customer Operations → Edit → Navigation Items**.
+Use `./bin/support chat` to open the deployed chat directly. Alternatively, find **Support Agent Chat** in the Lightning navigation **All Items** list, or add that tab to the Customer Operations app with **Setup → App Manager → Customer Operations → Edit → Navigation Items**.
 
 Select a case in the record picker before sending a message. Example conversation:
 

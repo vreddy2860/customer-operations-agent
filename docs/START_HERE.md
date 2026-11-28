@@ -1,6 +1,8 @@
 # Start here: your first Salesforce project
 
-The fastest route is: GitHub source → free Developer Edition → core support app → Agentforce → optional Prompt Builder → Data 360. You can publish source before creating an org. A live Salesforce demo needs the org.
+The current workspace is connected to the free Developer Edition: core/chat deployment, synthetic seed, permission assignments, and employee-agent activation are complete. Use `./bin/support open` for the core console or `./bin/support chat` for agent chat. Tests and live conversation runs are still deferred. See [deployment status](DEPLOYMENT_STATUS.md).
+
+For a fresh setup, the fastest route is: GitHub source → free Developer Edition → core support app → Agentforce → optional Prompt Builder → Data 360. You can publish source before creating an org. A live Salesforce demo needs the org.
 
 ## 1. Create the free accounts
 
