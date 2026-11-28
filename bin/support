@@ -23,6 +23,8 @@ case "${1:-help}" in
   seed) "$SUPPORT_SF" apex run --file scripts/support/seed.apex --target-org "$SUPPORT_ORG" ;;
   open) "$SUPPORT_SF" org open --target-org "$SUPPORT_ORG" --path lightning/n/Support_Console ;;
   flows) "$SUPPORT_SF" org open --target-org "$SUPPORT_ORG" --path lightning/setup/Flows/home ;;
+  prompt-permissions) "$SUPPORT_SF" org assign permset --name EinsteinGPTPromptTemplateUser --target-org "$SUPPORT_ORG" ;;
+  connect-data360) "$SUPPORT_SF" project deploy start --metadata-dir config/data360 --target-org "$SUPPORT_ORG" --test-level NoTestRun --wait 20 ;;
   data360) "$SUPPORT_SF" org open --target-org "$SUPPORT_ORG" --path lightning/o/DataStream/list ;;
   demo) "$SUPPORT_SF" org open --target-org "$SUPPORT_ORG" --path lightning/n/Support_Workspace ;;
   chat) "$SUPPORT_SF" org open --target-org "$SUPPORT_ORG" --path lightning/n/Support_Agent_Chat ;;
@@ -32,5 +34,5 @@ case "${1:-help}" in
   deploy-prompts) "$SUPPORT_SF" project deploy start --source-dir src-support-prompts --target-org "$SUPPORT_ORG" --test-level NoTestRun --wait 20 ;;
   permissions) "$SUPPORT_SF" org assign permset --name Customer_Operations_Support --target-org "$SUPPORT_ORG" ;;
   ai-permissions) "$SUPPORT_SF" org assign permset --name Customer_Operations_AI --target-org "$SUPPORT_ORG" ;;
-  *) echo 'Usage: ./bin/support {login|deploy|permissions|seed|open|demo|flows|data360|chat|deploy-ai|ai-permissions|publish-ai|activate-ai|deploy-prompts}' ;;
+  *) echo 'Usage: ./bin/support {login|deploy|permissions|seed|open|demo|flows|data360|connect-data360|prompt-permissions|chat|deploy-ai|ai-permissions|publish-ai|activate-ai|deploy-prompts}' ;;
 esac

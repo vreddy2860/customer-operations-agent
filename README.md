@@ -23,7 +23,7 @@ Built on [Salesforce Pronto](https://github.com/trailheadapps/pronto), with the 
 | Agentforce | Employee agent v1 published and active; chat deployed and permission set assigned | Open with `./bin/support chat`; runtime verification pending |
 | Flow | Autolaunched preparation flow with a fault path | Available to Flow Builder after core deploy |
 | Prompt Builder | Case + CRM-guide template published; draft controller/action added | Deploy the workspace upgrade; exercise generated responses |
-| Data 360 | Provisioning started; exact-case profile adapter and synthetic CSV supplied | Finish setup/ingestion and actual schema configuration; identity resolution/search remain later work |
+| Data 360 | Three profiles ingested; exact-case Apex query succeeded; adapter and verified connection metadata supplied | Complete workspace/connection deployment and model mapping; identity resolution/search remain later work |
 | Evaluation | Future work described in [scope and roadmap](docs/PROJECT_SCOPE.md) | No evaluation runs or measured success percentages |
 
 ## Presentation workspace
@@ -34,7 +34,7 @@ The demo upgrade adds one workspace with shared case selection, embedded chat, s
 ./bin/support demo
 ```
 
-See the [5–7 minute presentation walkthrough](docs/demo/PRESENTATION.md) and [Data 360 demo setup](docs/DEMO_DATA360_SETUP.md). The upgraded workspace package is currently awaiting Salesforce metadata deployment while the org finishes Data Cloud setup. The enhanced core console/Flow path and published prompt template have deployed successfully. Data 360 source ingestion and profile configuration remain pending; no connected-profile result is claimed yet.
+See the [5–7 minute presentation walkthrough](docs/demo/PRESENTATION.md) and [Data 360 demo setup](docs/DEMO_DATA360_SETUP.md). The upgraded workspace package is currently awaiting Salesforce metadata deployment while the org finishes Data Cloud setup. The enhanced core console/Flow path and published prompt template have deployed successfully. Data 360 has ingested the three CSV profiles, and a direct Apex query returned the real Summit Labs profile. The app connection awaits the workspace deployment; custom-model creation is blocked by Salesforce’s org metadata lock. No connected UI/agent result is claimed yet.
 
 ## Quick start
 

@@ -6,7 +6,7 @@ Target length: 5–7 minutes. Use synthetic cases and profiles only.
 
 “A support operator needs customer context, relevant troubleshooting evidence, and a clear way to act. This workspace brings those together while keeping the final CRM change under operator control.”
 
-Open `./bin/support demo` and select the power case for **Summit Labs**. Distinguish it from **Summit Labs West** instead of choosing a similarly named customer implicitly.
+Open `./bin/support demo` (after the workspace package finishes deployment) and select the power case for **Summit Labs**. Distinguish it from **Summit Labs West** instead of choosing a similarly named customer implicitly.
 
 ## LWC and Apex: one selected case (45 seconds)
 
@@ -20,7 +20,7 @@ Code to show if asked:
 
 ## Data 360: real enrichment (60 seconds)
 
-Only demonstrate this as connected after ingestion and configuration finish. Show the uploaded synthetic support-profile stream, its Data Lake Object, any configured Data Model mapping, and the workspace profile card. Explain the account-number plus contact-email link and source update timestamp.
+Only demonstrate this as connected after ingestion and configuration finish. Use `./bin/support data360`. Show the uploaded synthetic support-profile stream, its Data Lake Object, any configured Data Model mapping, and the workspace profile card. Explain the account-number plus contact-email link and source update timestamp.
 
 “Data 360 supplies support-profile context from the ingested source. Salesforce CRM remains authoritative for the current case and slot capacity.”
 
@@ -42,7 +42,7 @@ A displayed source is a reference for review; it does not by itself prove every 
 
 Ask for available appointment slots, then prepare a booking for a specific returned slot. The pending preview appears in the same workspace after the agent reply. The console action form can prepare the same operation if you prefer a deterministic presentation path.
 
-Open Flow Builder for **Prepare Support Operation**. Show the inputs, typed Apex action, outputs, and fault route. Both the agent and the console use this Flow for preparation. The Flow calls `SupportPrepareAction`, which delegates to `SupportOperationService`.
+Use `./bin/support flows`, then open Flow Builder for **Prepare Support Operation**. Show the inputs, typed Apex action, outputs, and fault route. Both the agent and the console use this Flow for preparation. The Flow calls `SupportPrepareAction`, which delegates to `SupportOperationService`.
 
 Return to the console. Show the exact case and appointment time, then click **Confirm this change**. Inspect the saved appointment in Recorded outcomes and the Salesforce record.
 

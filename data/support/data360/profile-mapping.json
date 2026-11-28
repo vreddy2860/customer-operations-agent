@@ -1,0 +1,30 @@
+{
+  "sourceEntityDeveloperName": "Northstar_Support_Profiles__dll",
+  "targetEntityDeveloperName": "Northstar_Support_Profile__dlm",
+  "fieldMapping": [
+    {
+      "sourceFieldDeveloperName": "profile_id__c",
+      "targetFieldDeveloperName": "ProfileId__c"
+    },
+    {
+      "sourceFieldDeveloperName": "crm_account_number__c",
+      "targetFieldDeveloperName": "CRMAccountNumber__c"
+    },
+    {
+      "sourceFieldDeveloperName": "contact_email__c",
+      "targetFieldDeveloperName": "ContactEmail__c"
+    },
+    {
+      "sourceFieldDeveloperName": "support_tier__c",
+      "targetFieldDeveloperName": "SupportTier__c"
+    },
+    {
+      "sourceFieldDeveloperName": "product__c",
+      "targetFieldDeveloperName": "Product__c"
+    },
+    {
+      "sourceFieldDeveloperName": "updated_at__c",
+      "targetFieldDeveloperName": "SourceUpdatedAt__c"
+    }
+  ]
+}

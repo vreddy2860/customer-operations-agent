@@ -62,6 +62,21 @@ Open the power case for Summit Labs. Follow the walkthrough in the README. You c
 
 Salesforce stores dates in UTC. The slot picker uses your browser's timezone; the confirmation preview displays UTC explicitly. Check the preview before confirming.
 
+## Presentation upgrade
+
+After deploying the updated core, deploy the published prompt and upgraded AI package, grant prompt-use access, then publish and activate the updated agent:
+
+```bash
+./bin/support deploy-prompts
+./bin/support deploy-ai
+./bin/support prompt-permissions
+./bin/support publish-ai
+./bin/support activate-ai
+./bin/support demo
+```
+
+Data 360 needs the actual source upload and connection step in [DEMO_DATA360_SETUP.md](DEMO_DATA360_SETUP.md). The connection is deployed separately with `./bin/support connect-data360` after source ingestion and type deployment.
+
 ## 6. Add Agentforce
 
 Follow [AGENTFORCE.md](AGENTFORCE.md). Enable Einstein and Agentforce, deploy the optional agent package, activate the employee agent, assign permissions, and start a conversation. That stage uses included Salesforce AI resources and is subject to your org's limits. Do not add paid credits or external model keys for this project.

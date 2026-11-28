@@ -48,7 +48,21 @@ Authorization files, detailed CLI logs, org setting snapshots, and credentials r
 - Prompt template published successfully; new source includes an Apex/LWC drafting path and an agent drafting action.
 - Data Cloud setup started by the user. The default data-space API now responds, but the setup UI still shows model/package/metadata initialization in progress. API availability alone does not establish complete provisioning.
 - The upgraded AI/workspace package is queued in Salesforce. It includes the unified workspace, draft controller, and Data 360 adapter.
-- The synthetic profile CSV has not yet been ingested or configured in the app.
+- The synthetic CSV stream is ACTIVE with SUCCESS and three records in `Northstar_Support_Profiles__dll`. A direct Apex Data 360 read returned the expected Summit Labs profile. App connection deployment and custom-model mapping remain pending. Data 360 rejected custom model creation with `OrgAdminLock`: an in-flight org metadata operation must finish first.
 - Existing user access reached the Data 360 API after provisioning began; no additional Data Cloud administrator assignment was made.
 
 Tests and live generation/evaluation remain deferred. These states will be updated after Salesforce completes deployment and real ingestion.
+
+- Published-prompt usage permission (`EinsteinGPTPromptTemplateUser`) has been assigned to the operator.
+
+## Resume after Data Cloud initialization
+
+The source query has succeeded, but Salesforce returned `DB_SAVE_FAILED` / `OrgAdminLock` for custom-model creation. The workspace metadata job is still queued. Avoid concurrent schema retries until the Data Cloud Setup instance steps finish.
+
+1. Read the queued workspace deployment status and resolve any reported component errors.
+2. Once that package succeeds, run `./bin/support connect-data360` to install the verified source connection.
+3. Publish the upgraded agent with `./bin/support publish-ai`, then activate it with `./bin/support activate-ai`.
+4. Create the custom DMO from `data/support/data360/profile-model.json` only after confirming it was not created by the earlier failed request. Apply `profile-mapping.json` after the DMO exists.
+5. Open `./bin/support demo`. Rehearse one case, one source-backed draft, and one operator-confirmed change when ready.
+
+The optional model mapping is additional to the already verified DLO query. Identity resolution and semantic search remain separate work.

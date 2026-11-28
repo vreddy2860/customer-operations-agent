@@ -1,0 +1,44 @@
+{
+  "name": "Northstar_Support_Profile",
+  "label": "Northstar Support Profile",
+  "dataSpaceName": "default",
+  "category": "PROFILE",
+  "fields": [
+    {
+      "name": "ProfileId__c",
+      "label": "Profile ID",
+      "dataType": "Text",
+      "isPrimaryKey": true
+    },
+    {
+      "name": "CRMAccountNumber__c",
+      "label": "CRM Account Number",
+      "dataType": "Text",
+      "isPrimaryKey": false
+    },
+    {
+      "name": "ContactEmail__c",
+      "label": "Contact Email",
+      "dataType": "Text",
+      "isPrimaryKey": false
+    },
+    {
+      "name": "SupportTier__c",
+      "label": "Support Tier",
+      "dataType": "Text",
+      "isPrimaryKey": false
+    },
+    {
+      "name": "Product__c",
+      "label": "Product",
+      "dataType": "Text",
+      "isPrimaryKey": false
+    },
+    {
+      "name": "SourceUpdatedAt__c",
+      "label": "Source Updated At",
+      "dataType": "DateTime",
+      "isPrimaryKey": false
+    }
+  ]
+}

@@ -14,7 +14,7 @@ The source has stable profile IDs, CRM account numbers, contact emails, support 
 
 ## Connect the real schema
 
-The optional AI package includes `Support_Data360_Config__mdt.Default`. It starts **disabled**. Set its field values to the actual ingested DLO or mapped DMO names:
+The optional AI package defines `Support_Data360_Config__mdt`. With no connection record, enrichment stays disabled. After the type is deployed and the source is ingested, `./bin/support connect-data360` deploys the separate Metadata API record in `config/data360`. Keeping the connection separate prevents normal code redeploys from resetting it. Its values must match the actual ingested DLO or mapped DMO:
 
 | Config field | Actual source field to select |
 | --- | --- |
@@ -35,10 +35,16 @@ The console calls this controller for the profile card. The agent uses the same 
 
 ## Model mapping for the presentation
 
-After the DLO has actual records, create a custom profile DMO and map the seven source columns into clearly named fields. Keep profile ID as the primary key and retain the CRM account number, email, source timestamp, and source links. Point the app configuration at the verified DMO after mapping is complete.
+After the DLO has actual records, create a custom profile DMO and map the six source columns into clearly named fields. Keep profile ID as the primary key and retain the CRM account number, email, source timestamp, and source links. Point the app configuration at the verified DMO after mapping is complete.
 
 This demonstrates ingestion, DLO/DMO mapping, and authorized context retrieval. It does not by itself establish configured identity resolution, semantic search, or a unified-person model. Add those as separate milestones with their own real artifacts.
 
 ## Access
 
 The default data-space API is accessible using the existing learning-org user after setup began. No additional Data Cloud administrator permission set has been assigned by this project. Data-stream creation still requires completed provisioning and appropriate feature access.
+
+## Current source evidence
+
+The current source stream is `Northstar_Support_Profiles`, the DLO is `Northstar_Support_Profiles__dll`, and ingestion reported **SUCCESS with three records**. An Apex `ConnectApi.CdpQuery.queryAnsiSqlV2` read for account `NS-DEMO-001` and contact `ns-demo-001@example.test` returned profile `PROFILE-001`, tier `Premium`, product `NS-100`, and the source timestamp. This establishes real source ingestion and query access; it is not a full UI, agent, or evaluation test.
+
+The six actual source field API names are `profile_id__c`, `crm_account_number__c`, `contact_email__c`, `support_tier__c`, `product__c`, and `updated_at__c`. The separate connection metadata uses those verified names. A custom DMO definition and mapping request are versioned in `data/support/data360/`; model/mapping creation must complete before describing that part as deployed. The first creation request returned `DB_SAVE_FAILED` / `OrgAdminLock` while Salesforce initialization held the org metadata lock; it must be checked and retried after setup finishes.
