@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata"><fullName>Slot__c</fullName><label>Slot</label><type>Lookup</type><referenceTo>Support_Slot__c</referenceTo><relationshipLabel>Appointments</relationshipLabel><relationshipName>Appointments</relationshipName><deleteConstraint>Restrict</deleteConstraint></CustomField>

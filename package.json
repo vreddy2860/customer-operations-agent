@@ -1,8 +1,8 @@
 {
-  "name": "pronto",
+  "name": "customer-operations-agent",
   "private": true,
   "version": "1.0.0",
-  "description": "Pronto sample app for Salesforce",
+  "description": "Northstar equipment-support customization of Salesforce Pronto",
   "scripts": {
     "lint": "eslint .",
     "test": "npm run test:unit",
@@ -13,7 +13,10 @@
     "prettier": "prettier --write \"**/*.{cls,cmp,component,css,html,js,json,md,page,trigger,xml,yaml,yml}\"",
     "prettier:verify": "prettier --check \"**/*.{cls,cmp,component,css,html,js,json,md,page,trigger,xml,yaml,yml}\"",
     "prepare": "husky || true",
-    "precommit": "lint-staged"
+    "precommit": "lint-staged",
+    "support:help": "bash bin/support",
+    "support:deploy": "bash bin/support deploy",
+    "support:seed": "bash bin/support seed"
   },
   "devDependencies": {
     "@lwc/eslint-plugin-lwc": "^3.5.0",

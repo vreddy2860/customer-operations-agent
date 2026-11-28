@@ -46,3 +46,10 @@ aiAgentDefinitionVersions/
 
 # Local environment variables
 .env
+
+# Local tools, credentials, and downloaded reference documents
+.local/
+.tools/
+.env.*
+!.env.example
+*.pdf

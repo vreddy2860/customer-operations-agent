@@ -1,0 +1,30 @@
+#!/usr/bin/env bash
+set -euo pipefail
+SUPPORT_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+cd "$SUPPORT_ROOT"
+export SF_DISABLE_TELEMETRY=true
+export SF_AUTOUPDATE_DISABLE=true
+if [[ -x "$SUPPORT_ROOT/.local/tools/node/bin/node" ]]; then
+  export PATH="$SUPPORT_ROOT/.local/tools/node/bin:$PATH"
+fi
+if [[ -x "$SUPPORT_ROOT/.local/salesforce/node_modules/.bin/sf" ]]; then
+  SUPPORT_SF="$SUPPORT_ROOT/.local/salesforce/node_modules/.bin/sf"
+  export PATH="$SUPPORT_ROOT/.local/salesforce/node_modules/.bin:$PATH"
+elif command -v sf >/dev/null 2>&1; then
+  SUPPORT_SF="$(command -v sf)"
+else
+  echo 'Install Node.js 22+ and Salesforce CLI. See docs/START_HERE.md.' >&2
+  exit 1
+fi
+SUPPORT_ORG="${SUPPORT_ORG_ALIAS:-customer-ops}"
+case "${1:-help}" in
+  login) "$SUPPORT_SF" org login web --alias "$SUPPORT_ORG" ;;
+  deploy) "$SUPPORT_SF" project deploy start --source-dir src-support --target-org "$SUPPORT_ORG" --test-level NoTestRun --wait 20 ;;
+  seed) "$SUPPORT_SF" apex run --file scripts/support/seed.apex --target-org "$SUPPORT_ORG" ;;
+  open) "$SUPPORT_SF" org open --target-org "$SUPPORT_ORG" --path lightning/n/Support_Console ;;
+  deploy-ai) "$SUPPORT_SF" project deploy start --source-dir src-support-ai --target-org "$SUPPORT_ORG" --test-level NoTestRun --wait 20 ;;
+  deploy-prompts) "$SUPPORT_SF" project deploy start --source-dir src-support-prompts --target-org "$SUPPORT_ORG" --test-level NoTestRun --wait 20 ;;
+  permissions) "$SUPPORT_SF" org assign permset --name Customer_Operations_Support --target-org "$SUPPORT_ORG" ;;
+  ai-permissions) "$SUPPORT_SF" org assign permset --name Customer_Operations_AI --target-org "$SUPPORT_ORG" ;;
+  *) echo 'Usage: ./bin/support {login|deploy|permissions|seed|open|deploy-ai|ai-permissions|deploy-prompts}' ;;
+esac

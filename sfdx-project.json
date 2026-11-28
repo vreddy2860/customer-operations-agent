@@ -1,20 +1,33 @@
 {
   "packageDirectories": [
     {
-      "path": "src-base",
+      "path": "src-support",
       "default": true
     },
     {
-      "path": "src-queues"
+      "path": "src-support-ai"
     },
     {
-      "path": "src-site"
+      "path": "src-support-prompts"
     },
     {
-      "path": "src-headless"
+      "path": "src-base",
+      "default": false
+    },
+    {
+      "path": "src-queues",
+      "default": false
+    },
+    {
+      "path": "src-site",
+      "default": false
+    },
+    {
+      "path": "src-headless",
+      "default": false
     }
   ],
-  "name": "pronto",
+  "name": "customer-operations-agent",
   "namespace": "",
   "sfdcLoginUrl": "https://login.salesforce.com",
   "sourceApiVersion": "68.0",

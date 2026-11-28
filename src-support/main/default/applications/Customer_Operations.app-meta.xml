@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomApplication xmlns="http://soap.sforce.com/2006/04/metadata"><description>Equipment support workspace adapted from Salesforce Pronto patterns.</description><label>Customer Operations</label><navType>Standard</navType><tabs>Support_Console</tabs><tabs>standard-Case</tabs><tabs>standard-Account</tabs><tabs>Support_Slot__c</tabs><tabs>Support_Appointment__c</tabs><tabs>Pending_Operation__c</tabs><tabs>Handoff_Request__c</tabs><tabs>Support_Guide__c</tabs><uiType>Lightning</uiType></CustomApplication>

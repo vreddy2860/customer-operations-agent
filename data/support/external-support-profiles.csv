@@ -1,0 +1,4 @@
+profile_id,crm_account_number,contact_email,support_tier,product,updated_at
+PROFILE-001,NS-DEMO-001,ns-demo-001@example.test,Premium,NS-100,2026-11-27T12:00:00Z
+PROFILE-002,NS-DEMO-002,ns-demo-002@example.test,Standard,NS-100,2026-11-27T12:00:00Z
+PROFILE-003,NS-DEMO-003,ns-demo-003@example.test,Standard,NS-100,2026-11-27T12:00:00Z

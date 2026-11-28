@@ -1,150 +1,89 @@
-[![CI](https://github.com/trailheadapps/pronto/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/trailheadapps/pronto/actions/workflows/ci.yml)
+# Customer Operations Agent
 
-![Pronto illustration image](src-base/main/default/staticresources/pronto_org_images/pronto-org-images/pronto-business-account-hero.png)
+**Northstar equipment support · Salesforce portfolio implementation**
 
-# Pronto Sample App
+![Customer Operations Agent architecture](docs/assets/overview.svg)
 
-## About
+A Salesforce support workspace for looking up customer cases, retrieving troubleshooting references, and preparing appointments, support notes, status updates, and human handoffs. Operators review an exact preview before committing a change.
 
-Pronto is a fictional, AI-driven food delivery platform that uses AIforce and the Salesforce Platform to serve their customers.
+Built on [Salesforce Pronto](https://github.com/trailheadapps/pronto), with the upstream source and Git history retained under the Apache 2.0 license. The equipment-support module is an additive customization; Pronto's food-delivery objects have not been relabeled as equipment records.
 
-The sample app ships with the following:
+**Start with [the beginner setup guide](docs/START_HERE.md).** No paid hosting, external LLM API key, or credit card is needed for the intended learning setup. Salesforce AI features depend on your Developer Edition's included entitlements and quotas.
 
-- Custom data model (storefronts, orders, reviews, menus...) along with the related sample records
-- Storefront Explorer Lightning page
-- LWR Site for customer support
-- Agentforce Agents with their actions:
-  - Customer Service Assistant agent (browse storefronts, manage orders...)
-  - Employee Assistant agent (browse storefronts, view orders, view reviews...)
-- Custom hosted MCP server with
-  - tools for order management and storefront browsing
-  - Headless Experience Layer (HXL) widgets for rendering a rich UI in third party agents (order status, storefront profile, storefront menu) and Agentforce actions (customer reviews, storefront profile, storefront menu)
+## Implementation status
 
-## Requirements
+This repository contains source code for an initial implementation. **It has not yet been deployed to a Salesforce org or tested.** Automated validation and evaluation are deferred for this first iteration.
 
-The Pronto app is set up via an installation script that requires the following:
+| Area | In this repository | Needs an org / follow-up |
+| --- | --- | --- |
+| Customer and case context | Apex queries with explicit user mode; case selection in LWC | Deploy and assign permissions |
+| Support console | Northstar branding, case inbox, references, change previews, saved outcomes | Open in Salesforce Lightning |
+| Scheduling and CRM updates | Slots, appointments, notes, status changes, handoffs | Seed records and exercise in Developer Edition |
+| Operator confirmation | Pending operations, 15-minute expiry, owner checks, replay handling, case/slot locks | Runtime verification deferred |
+| Agentforce | Employee Agent Script, four typed Apex actions, optional Apex/LWC chat bridge | Enable Agentforce, deploy, activate, grant access |
+| Flow | Autolaunched preparation flow with a fault path | Available to Flow Builder after core deploy |
+| Prompt Builder | Draft Flex template with case + CRM-guide inputs | Deploy separately, select available model, preview and publish |
+| Data 360 | Synthetic external-profile CSV and [configuration plan](docs/DATA_360.md) | Ingestion, mappings, identity resolution, search/retriever, and integration are not implemented |
+| Evaluation | Future work described in [scope and roadmap](docs/PROJECT_SCOPE.md) | No evaluation runs or measured success percentages |
 
-- **Salesforce CLI**'s latest version. Here's how you can [install](https://developer.salesforce.com/docs/atlas.en-us.sfdx_setup.meta/sfdx_setup/sfdx_setup_install_cli.htm) or [update](https://developer.salesforce.com/docs/atlas.en-us.sfdx_setup.meta/sfdx_setup/sfdx_setup_update_cli.htm) it.
-- **[Node.js LTS](https://nodejs.org/en/download)** (v22 or above)
-- if running on macOS or Unix: **[jq](https://jqlang.org/)**
-- if running on Windows: **[PowerShell](https://apps.microsoft.com/detail/9mz1snwt0n5d?hl=en-US&gl=LU)**
+## Quick start
 
-### Scratch Org Requirements
+Create a free [Salesforce Developer Edition with Agentforce and Data 360](https://developer.salesforce.com/signup), activate your email, and install [Node.js 22+](https://nodejs.org/en/download) and the [Salesforce CLI](https://developer.salesforce.com/tools/salesforcecli).
 
-If installing the app on a scratch org, you will need a **[Dev Hub Org](https://developer.salesforce.com/docs/atlas.en-us.sfdx_dev.meta/sfdx_dev/sfdx_setup_enable_devhub.htm)** configured with the Salesforce CLI. You can sign up for a free [Developer Edition Org](https://developer.salesforce.com/signup) for this.
+From the project folder:
 
-### Requirements for Other Types of Orgs
-
-If installing the app on a Sandbox, a Developer Edition org or a Trailhead Playground, enable all of the following features. Failure to do so will cause the installation to fail.
-
-1. Go to **Setup > User Interface** and click **Enable Custom Addresses**
-1. Go to **Setup > State and Country/Territory Picklists** and click **Enable State and Country/Territory Picklists**
-1. Go to **Setup > Digital Experiences > Settings** and click **Enable ExperienceBundle Metadata API**
-1. Go to **Setup > Omni-Channel Settings** and enable **Enable Omni-Channel**
-1. Go to **Setup > Agentforce Studio > Agentforce Agents** and enable **Agentforce**
-1. Go to **Setup > Messaging Settings** and enable **Messaging**
-1. Go to **Setup > Feature Settings > Headless Experience Layer Settings** and enable **Headless Experience Layer (Beta)**
-
-## Setup Instructions
-
-1. Clone the project from GitHub.
-1. Open a terminal in the project folder.
-1. If installing on a non-scratch org, authenticate to your org and set it as the default org for the project with the Salesforce CLI:
-
-   ```sh
-   sf auth web login --alias pronto --set-default
-   ```
-
-1. Run the installation script from the project root folder:
-
-   macOS and Unix:
-
-   ```sh
-   ./bin/install.sh
-   ```
-
-   Windows PowerShell:
-
-   ```bat
-   bin\install.bat
-   ```
-
-1. Publish the `Customer_Service_Agent` Embedded Service Deployment:
-
-   The installation script automatically opens the org on the **Embedded Service Deployment** setup page. If you close the page, you can find it in Salesforce Setup by searching for `embedded` in the Quick Find box and clicking **Embedded Service Deployments**.
-
-   1. Click **Customer_Service_Agent**.
-   1. Click **Publish**.
-
-## Call the Pronto Employee MCP Server From an Agent
-
-The installation script activates the Pronto Employee MCP server and prints its URL. The URL contains your org's My Domain, for example:
-
-```
-https://api.salesforce.com/platform/mcp/v1/d/orgfarm-0b99678488/custom/ProntoEmployeeServer
+```bash
+./bin/support login
+./bin/support deploy
+./bin/support permissions
+./bin/support seed
+./bin/support open
 ```
 
-You can also find the URL in Setup: enter `MCP Servers` in the Quick Find box and open **Pronto Employee Server**.
+The core is intentionally independent of Pronto's site, Messaging, Headless Experience Layer, MCP server, and food-delivery data. Use the narrow deployment command above. A blanket project deployment includes the retained upstream packages and their additional prerequisites.
 
-To call the server from an agent such as Claude or ChatGPT, create an External Client App for that agent and connect the agent as described in [Connecting an MCP Client](https://developer.salesforce.com/docs/platform/hosted-mcp-servers/guide/client-connection-overview.html). Create one External Client App per agent, as the callback URL is specific to the agent.
+To add the agent after the core works:
 
-## Pronto Data Model
-
-The Pronto app relies on the following objects (non-relationship fields are hidden from this diagram):
-
-```mermaid
-erDiagram
-    CONTACT ||--o{ STOREFRONT__C : "is primary contact for"
-    CONTACT ||--o{ ORDER__C : "places"
-    CONTACT ||--o{ REVIEW__C : "writes"
-    STOREFRONT__C ||--o{ MENU__C : "offers"
-    STOREFRONT__C ||--o{ ORDER__C : "receives"
-    STOREFRONT__C ||--o{ REVIEW__C : "receives"
-    STOREFRONT__C ||--o{ STOREFRONT_HOURS_OF_OPERATION__C : "has"
-    MENU__C ||--o{ MENU_ITEM__C : "contains"
-    ORDER__C ||--o{ ORDER_ITEM__C : "contains"
-    MENU_ITEM__C ||--o{ ORDER_ITEM__C : "ordered as"
-
-    CONTACT {
-        id Id PK
-    }
-
-    STOREFRONT__C {
-        id Id PK
-        lookup Account__c FK
-        lookup Primary_Contact__c FK
-    }
-
-    MENU__C {
-        id Id PK
-        masterdetail Storefront__c FK
-    }
-
-    MENU_ITEM__C {
-        id Id PK
-        lookup Menu__c FK
-    }
-
-    ORDER__C {
-        id Id PK
-        lookup Customer__c FK
-        masterdetail Storefront__c FK
-    }
-
-    ORDER_ITEM__C {
-        id Id PK
-        masterdetail Order__c FK
-        lookup Menu_Item__c FK
-    }
-
-    REVIEW__C {
-        id Id PK
-        masterdetail Storefront__c FK
-        lookup Customer__c FK
-    }
-
-    STOREFRONT_HOURS_OF_OPERATION__C {
-        id Id PK
-        masterdetail Storefront__c FK
-    }
+```bash
+./bin/support deploy-ai
+./bin/support ai-permissions
 ```
+
+Then activate **Customer Operations Agent** in Salesforce Setup and grant your user access. See [Agentforce setup](docs/AGENTFORCE.md) for chat, prompt setup, and troubleshooting.
+
+## Walk through the first scenario
+
+1. Open **Customer Operations** from the Salesforce App Launcher, or use `./bin/support open`.
+2. Search for `Summit`. Select the case for **Summit Labs**, distinguishing it from **Summit Labs West**.
+3. Retrieve references with the issue tag `power`. Inspect the source guide number and version.
+4. Choose **Book support appointment**, select a future slot, and prepare a preview.
+5. Review the case number and UTC time. Confirm the exact preview, then inspect the appointment under **Recorded outcomes**.
+6. Prepare a support note or handoff reason and confirm it. A handoff is an open request for human review; it does not simulate a live human accepting a transfer.
+
+## Structure
+
+```text
+src-support/          Equipment-support objects, Apex, Flow, console, permissions
+src-support-ai/       Employee Agent Script, optional chat bridge and conversation state
+src-support-prompts/  Optional Prompt Builder Flex template
+scripts/support/     Synthetic data seed (Apex)
+data/support/        Synthetic external support profiles for later Data 360 setup
+bin/support          Beginner-friendly CLI entry point
+src-base/            Retained Salesforce Pronto core source
+src-site/            Retained Pronto support site (not required for this module)
+src-queues/          Retained Pronto queues
+src-headless/        Retained Pronto Headless Experience Layer source
+docs/                Setup, architecture, scope, learning path, attribution
+```
+
+## Design and limits
+
+The implementation follows Pronto's service/controller/invocable-action structure. Agent actions can read information and prepare an operation. The confirmation endpoint is available to the authenticated operator UI and is not registered as an agent action. Business data access uses user mode; internal pending-operation and conversation state use narrowly scoped system-mode access with actor checks.
+
+This first version targets a learning Developer Edition and an admin/demo operator. It does not provide production authorization hardening, appointment cancellation/rescheduling, live calendar integration, automatic queue routing, a complete knowledge retrieval system, or a bulk automation API. Interactive invocable adapters explicitly reject batches larger than one request. The supplied permission set includes business-object edits needed by the demo; it is not a production least-privilege role. Read [architecture and limitations](docs/ARCHITECTURE.md).
+
+## Attribution
+
+Based on [trailheadapps/pronto](https://github.com/trailheadapps/pronto), baseline `688614e240ce6f30740539ef0b438b4b724b0fba`. See [LICENSE.md](LICENSE.md), [attribution](docs/ATTRIBUTION.md), and the [preserved upstream README](docs/upstream/PRONTO_README.md). Original upstream CI workflows are archived under `docs/upstream/workflows/`; they require Salesforce-maintainer infrastructure and are not enabled for this customization.
+
+This is a learning implementation with synthetic data. No deployment, production usage, or 300-scenario/68%→89% evaluation result is claimed.

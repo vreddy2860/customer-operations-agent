@@ -1,0 +1,12 @@
+<template><lightning-card title="Northstar · Customer Operations Agent" icon-name="utility:agent_session">
+    <div class="slds-p-around_medium">
+        <p class="slds-m-bottom_medium">Ask about an equipment-support case. Review and confirm proposed changes in the Support Console.</p>
+        <lightning-record-picker label="Select the case for this conversation" object-api-name="Case" onchange={chooseCase} disabled={busy}></lightning-record-picker>
+        <div class="transcript" role="log" aria-label="Agent conversation"><template for:each={messages} for:item="message"><article key={message.id}><strong>{message.role}</strong><p>{message.text}</p></article></template></div>
+        <template lwc:if={error}><p class="slds-text-color_error" role="alert">{error}</p></template>
+        <lightning-textarea label="Message" value={draft} onchange={changeDraft} maxlength="2000" disabled={busy}></lightning-textarea>
+        <lightning-button label="Send to Agentforce" variant="brand" onclick={send} disabled={sendDisabled}></lightning-button>
+        <lightning-button label="New conversation" onclick={reset} disabled={busy} class="slds-m-left_small"></lightning-button>
+        <template lwc:if={busy}><p role="status" class="slds-m-top_small">Agentforce is preparing a response…</p></template>
+    </div>
+</lightning-card></template>
