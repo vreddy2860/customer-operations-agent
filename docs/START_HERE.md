@@ -73,6 +73,7 @@ Follow [DATA_360.md](DATA_360.md) after the core and agent are usable. The CSV a
 | Symptom | Next action |
 | --- | --- |
 | `sf` / `node` missing | Install the free tools above, reopen Terminal, and rerun the command |
+| Salesforce shows “Stay Tuned… We are setting things up” | Salesforce documents a network propagation delay; wait 20–30 minutes before retrying. See the [official troubleshooting guide](https://help.salesforce.com/s/articleView?id=004577002&language=en_US&type=1). |
 | Browser signs into a different Salesforce org | Sign out of that browser account; rerun login with the new Developer Edition |
 | `Invalid type` / missing fields | Deploy `src-support` before AI, prompts, or seed |
 | Deployment references Pronto Messaging, HXL, queues, or a support site | Use `./bin/support deploy`, not a blanket `sf project deploy start` |
