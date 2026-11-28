@@ -11,10 +11,10 @@
             <aside class="panel">
                 <p class="eyebrow">01 / FIND YOUR CUSTOMER</p><h2>Case inbox</h2>
                 <lightning-input type="search" label="Search account, case number or subject" value={searchTerm} onchange={onSearch}></lightning-input>
-                <lightning-button label="Find cases" onclick={search} disabled={busy} variant="brand"></lightning-button>
+                <lightning-button label="Find cases" onclick={search} disabled={workDisabled} variant="brand"></lightning-button>
                 <p class="hint">Showing up to 25 accessible cases. Select the exact customer before taking action.</p>
                 <div class="case-list"><template for:each={cases} for:item="item">
-                    <button key={item.Id} class="case-item" data-id={item.Id} onclick={select} disabled={busy}><span class="case-number">#{item.CaseNumber} · {item.Status}</span><strong>{item.Subject}</strong><span>{item.Account.Name}</span></button>
+                    <button key={item.Id} class="case-item" data-id={item.Id} onclick={select} disabled={workDisabled}><span class="case-number">#{item.CaseNumber} · {item.Status}</span><strong>{item.Subject}</strong><span>{item.Account.Name}</span></button>
                 </template></div>
             </aside>
             <main>
@@ -22,21 +22,24 @@
                     <section class="panel context"><p class="eyebrow">02 / CUSTOMER CONTEXT</p><h2>{selectedCase.Subject}</h2>
                         <div class="context-grid"><div><span>ACCOUNT</span><strong>{accountName}</strong></div><div><span>CONTACT</span><strong>{contactName}</strong></div><div><span>CASE STATUS</span><strong>{selectedCase.Status} · {selectedCase.Priority}</strong></div></div>
                         <p class="description">{selectedCase.Description}</p><a href={caseLink} target="_blank" rel="noopener">Open Salesforce case ↗</a>
-                        <lightning-button label="Refresh context" onclick={reload} disabled={busy} class="slds-m-left_small"></lightning-button>
+                        <lightning-button label="Refresh context" onclick={reload} disabled={workDisabled} class="slds-m-left_small"></lightning-button>
                     </section>
+                    <slot name="customer-profile"></slot>
+                    <slot name="assistant"></slot>
                     <section class="panel"><div class="section-top"><div><p class="eyebrow">03 / GROUND YOUR RESPONSE</p><h2>Support references</h2></div><span class="pill">{guideCount}</span></div>
-                        <p class="hint">CRM reference lookup. Data 360 retrieval and generated answers are enabled in the next setup stage.</p>
+                        <p class="hint">Browse the original support evidence and inspect its version before acting.</p>
                         <lightning-input label="Product or issue tag (try power, network or thermal)" value={issue} onchange={onIssue}></lightning-input>
-                        <lightning-button label="Retrieve references" onclick={retrieve} disabled={busy}></lightning-button>
-                        <template for:each={guides} for:item="guide"><article key={guide.Id} class="reference"><p class="eyebrow">{guide.Name} · VERSION {guide.Version__c}</p><h3>{guide.Product__c} / {guide.Issue_Tag__c}</h3><p>{guide.Content__c}</p></article></template>
+                        <lightning-button label="Retrieve references" onclick={retrieve} disabled={workDisabled}></lightning-button>
+                        <template for:each={guides} for:item="guide"><article key={guide.Id} class="reference"><p class="eyebrow">{guide.Name} · VERSION {guide.Version__c}</p><h3>{guide.Product__c} / {guide.Issue_Tag__c}</h3><p>{guide.Content__c}</p><a href={guide.recordUrl} target="_blank" rel="noopener">Open source guide ↗</a><template lwc:if={enhanced}><lightning-button label="Draft a response" data-id={guide.Id} onclick={draftFromGuide} disabled={workDisabled} class="slds-m-left_small"></lightning-button></template></article></template>
                     </section>
+                    <slot name="response-draft"></slot>
                     <section class="panel"><p class="eyebrow">04 / PREPARE AN ACTION</p><h2>Move the case forward</h2>
                         <lightning-combobox label="Action" value={kind} options={kinds} onchange={onKind}></lightning-combobox>
                         <template lwc:if={isBooking}><lightning-combobox label="Available slot (your browser timezone)" value={slotId} options={slotOptions} onchange={onSlot}></lightning-combobox></template>
                         <template lwc:if={isStatus}><lightning-combobox label="New status" value={value} options={statuses} onchange={onValue}></lightning-combobox></template>
                         <template lwc:if={isText}><lightning-textarea label="Support note or handoff reason" value={value} maxlength="2000" onchange={onValue}></lightning-textarea></template>
-                        <lightning-button label="Prepare change preview" variant="brand" onclick={preview} disabled={busy}></lightning-button>
-                        <template for:each={pending} for:item="operation"><article key={operation.Id} class="preview"><span class="pill">AWAITING YOUR CONFIRMATION</span><p>{operation.Preview__c}</p><p class="hint">Expires <lightning-formatted-date-time value={operation.Expires__c} hour="2-digit" minute="2-digit"></lightning-formatted-date-time>. Changes to the case require a fresh preview.</p><lightning-button label="Confirm this change" variant="brand" data-id={operation.Id} onclick={commit} disabled={busy}></lightning-button><lightning-button label="Cancel" data-id={operation.Id} onclick={cancel} disabled={busy} class="slds-m-left_small"></lightning-button></article></template>
+                        <lightning-button label="Prepare change preview" variant="brand" onclick={preview} disabled={workDisabled}></lightning-button>
+                        <template for:each={pending} for:item="operation"><article key={operation.Id} class="preview"><span class="pill">AWAITING YOUR CONFIRMATION</span><p>{operation.Preview__c}</p><p class="hint">Expires <lightning-formatted-date-time value={operation.Expires__c} hour="2-digit" minute="2-digit"></lightning-formatted-date-time>. Changes to the case require a fresh preview.</p><lightning-button label="Confirm this change" variant="brand" data-id={operation.Id} onclick={commit} disabled={workDisabled}></lightning-button><lightning-button label="Cancel" data-id={operation.Id} onclick={cancel} disabled={workDisabled} class="slds-m-left_small"></lightning-button></article></template>
                     </section>
                     <section class="panel"><h2>Recorded outcomes</h2><p class="hint">Appointments and handoffs reflect saved CRM records.</p>
                         <template for:each={appointments} for:item="item"><p key={item.Id}>{item.Name} · {item.Status__c} · <lightning-formatted-date-time value={item.Slot__r.Start__c} month="short" day="2-digit" hour="2-digit" minute="2-digit"></lightning-formatted-date-time></p></template>

@@ -1,2 +1,37 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<PermissionSet xmlns="http://soap.sforce.com/2006/04/metadata"><label>Customer Operations AI</label><description>Assign alongside Customer Operations Support and the org-provided employee-agent access permissions.</description><classAccesses><apexClass>SupportAgentChatController</apexClass><enabled>true</enabled></classAccesses><tabSettings><tab>Support_Agent_Chat</tab><visibility>Visible</visibility></tabSettings></PermissionSet>
+<PermissionSet xmlns="http://soap.sforce.com/2006/04/metadata">
+    <applicationVisibilities>
+        <application>Northstar_Support</application>
+        <visible>true</visible>
+    </applicationVisibilities>
+    <classAccesses>
+        <apexClass>SupportAgentChatController</apexClass>
+        <enabled>true</enabled>
+    </classAccesses>
+    <classAccesses>
+        <apexClass>SupportGroundedDraftController</apexClass>
+        <enabled>true</enabled>
+    </classAccesses>
+    <classAccesses>
+        <apexClass>SupportData360Controller</apexClass>
+        <enabled>true</enabled>
+    </classAccesses>
+    <classAccesses>
+        <apexClass>SupportDraftAction</apexClass>
+        <enabled>true</enabled>
+    </classAccesses>
+    <classAccesses>
+        <apexClass>SupportData360Action</apexClass>
+        <enabled>true</enabled>
+    </classAccesses>
+    <description>Assign alongside Customer Operations Support and the org-provided employee-agent access permissions.</description>
+    <label>Customer Operations AI</label>
+    <tabSettings>
+        <tab>Support_Agent_Chat</tab>
+        <visibility>Visible</visibility>
+    </tabSettings>
+    <tabSettings>
+        <tab>Support_Workspace</tab>
+        <visibility>Visible</visibility>
+    </tabSettings>
+</PermissionSet>

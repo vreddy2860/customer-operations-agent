@@ -1,6 +1,6 @@
 # Agentforce and Prompt Builder setup
 
-The current learning org has the core and chat packages deployed, both custom permission sets assigned, and **Customer Operations Agent v1 active**. The prompt template is deployed as a draft; live conversational behavior has not been tested. For a fresh org, complete the [core app](START_HERE.md) first. You should be able to find a case and commit an operator-reviewed appointment before adding AI.
+The current learning org has the core and chat packages deployed, both custom permission sets assigned, and **Customer Operations Agent v1 active**. The prompt template is published; live conversational behavior has not been tested. For a fresh org, complete the [core app](START_HERE.md) first. You should be able to find a case and commit an operator-reviewed appointment before adding AI.
 
 ## Enable the free org features
 
@@ -23,14 +23,16 @@ The customization is an **employee** agent operating for authenticated support o
 
 The publish helper temporarily selects `src-support-ai` as the default source package, invokes the CLI, and restores the original project configuration. Publishing compiles the bundle and creates the executable agent; deploying source alone does not perform that step. You can also open Agentforce Builder/Studio to inspect **Customer Operations Agent** and manage versions. Grant your operator access using the agent access controls available in the org. The custom permission sets in this repository do not replace Salesforce's feature licenses, agent access, or built-in permission requirements.
 
-The bundle uses the current Pronto Agent Script format and project API 68.0. If the org has not received that release or does not support this authoring format, keep the core deployed and create an employee agent in Builder with the four Apex actions below. This is a compatibility fallback for other orgs; the bundled agent has been published successfully in the current learning org.
+The bundle uses the current Pronto Agent Script format and project API 68.0. If the org has not received that release or does not support this authoring format, keep the core deployed and create an employee agent in Builder with the actions below. This is a compatibility fallback for other orgs; the bundled agent has been published successfully in the current learning org.
 
 | Agent action | Apex target | Meaning |
 | --- | --- | --- |
 | Lookup | `SupportLookupAction` | Return permitted case candidates; clarify ambiguous results |
 | Knowledge | `SupportKnowledgeAction` | Return CRM guide text, IDs, names and versions |
 | Availability | `SupportAvailabilityAction` | Return current future slots after validating case access |
-| Prepare | `SupportPrepareAction` | Create a pending BOOK/NOTE/STATUS/HANDOFF preview; no business commit |
+| Prepare | Flow `Prepare_Support_Operation` → `SupportPrepareAction` | Create a pending BOOK/NOTE/STATUS/HANDOFF preview; no business commit |
+| Customer profile | `SupportData360Action` | Retrieve a real linked Data 360 profile, or return an explicit unavailable state |
+| Draft | `SupportDraftAction` | Generate a response draft using the selected case and reference through Prompt Builder |
 
 Never add the `confirm` controller method as an agent action. Human confirmation happens through Support Console.
 
@@ -54,11 +56,11 @@ Open Support Console, select the same case and refresh. Inspect the pending oper
 
 ## Autolaunched Flow
 
-`Prepare_Support_Operation` accepts `caseId`, `kind`, `slotId`, and `value`. It calls the same Apex preparation action and returns `isSuccess`, `message`, and `recordsJson`. A fault connector returns the Flow error. The agent currently calls Apex directly; this Flow is an alternative orchestration entry point you can inspect or use in a Flow exercise.
+`Prepare_Support_Operation` accepts `caseId`, `kind`, `slotId`, and `value`. It calls the same Apex preparation action and returns `isSuccess`, `message`, and `recordsJson`. A fault connector returns the Flow error. The presentation upgrade routes both agent and console preparation through this Flow; the underlying Apex service continues to own transaction rules.
 
 ## Prompt Builder
 
-The separate draft Flex template accepts an accessible **Case** and **Support Guide**. This follows Pronto's versioned prompt metadata structure.
+The separate Flex template accepts an accessible **Case** and **Support Guide**. This follows Pronto's versioned prompt metadata structure.
 
 ```bash
 ./bin/support deploy-prompts
@@ -70,7 +72,7 @@ If model availability prevents metadata deployment, create a Flex template in Pr
 
 The template tells the model to use relevant supplied evidence, name the guide/version, surface missing context, and avoid claims of completed writes. It is a CRM-grounded draft template. Citation text in an answer is not a verified evidence-support score.
 
-To use it as an agent action, create a prompt-template action referencing the published template, then add it to the agent's troubleshooting topic in Builder. Map the exact case and relevant guide from previous lookups. That action wiring is a manual next step; it is not in the four-action Agent Script. Retrieve your edited agent metadata into source control afterward so the repository reflects the org.
+To use it as an agent action, create a prompt-template action referencing the published template, then add it to the agent's troubleshooting topic in Builder. Map the exact case and relevant guide from previous lookups. The presentation upgrade also exposes the template through `SupportDraftAction`; its committed Agent Script includes that action. A direct prompt-template action is an optional alternative. Retrieve your edited agent metadata into source control afterward so the repository reflects the org.
 
 ## Troubleshooting
 

@@ -1,4 +1,4 @@
-import { LightningElement } from 'lwc';
+import { LightningElement, api } from 'lwc';
 import searchCases from '@salesforce/apex/SupportConsoleController.searchCases';
 import loadCase from '@salesforce/apex/SupportConsoleController.loadCase';
 import findGuides from '@salesforce/apex/SupportConsoleController.findGuides';
@@ -7,6 +7,15 @@ import confirm from '@salesforce/apex/SupportConsoleController.confirm';
 import reject from '@salesforce/apex/SupportConsoleController.reject';
 
 export default class SupportAgentConsole extends LightningElement {
+    @api interactionLocked = false;
+    @api enhanced = false;
+    draftFromGuide(event) {
+        this.dispatchEvent(new CustomEvent('draftrequest', { detail: { caseId: this.selectedCase.Id, guideId: event.currentTarget.dataset.id } }));
+    }
+    get workDisabled() { return this.busy || this.interactionLocked; }
+    @api async refreshSelectedCase() {
+        if (this.selectedCase) await this.run(async () => { await this.refresh(); });
+    }
     cases = []; selectedCase; slots = []; guides = []; appointments = []; handoffs = []; pending = [];
     searchTerm = ''; issue = ''; kind = 'BOOK'; slotId = ''; value = ''; error = ''; notice = ''; busy = false;
     kinds = [{ label: 'Book support appointment', value: 'BOOK' }, { label: 'Add support note', value: 'NOTE' },
@@ -35,7 +44,10 @@ export default class SupportAgentConsole extends LightningElement {
     async search() { await this.run(async () => { this.cases = await searchCases({ searchTerm: this.searchTerm }); }); }
     async select(event) {
         const caseId = event.currentTarget.dataset.id;
-        await this.run(async () => { this.guides = []; this.slotId = ''; this.value = ''; await this.refresh(caseId); });
+        if (this.workDisabled) return;
+        await this.run(async () => { this.guides = []; this.slotId = ''; this.value = '';
+            const candidate = this.cases.find(item => item.Id === caseId);
+            this.issue = /network/i.test(candidate?.Subject) ? 'network' : /thermal/i.test(candidate?.Subject) ? 'thermal' : 'power'; await this.refresh(caseId); });
     }
     async refresh(caseId = this.selectedCase?.Id) {
         const data = await loadCase({ caseId });
@@ -43,7 +55,7 @@ export default class SupportAgentConsole extends LightningElement {
         this.appointments = data.appointments; this.handoffs = data.handoffs; this.pending = data.pending;
         this.dispatchEvent(new CustomEvent('casechange', { detail: { caseId } }));
     }
-    async retrieve() { await this.run(async () => { this.guides = await findGuides({ issue: this.issue }); }); }
+    async retrieve() { await this.run(async () => { this.guides = (await findGuides({ issue: this.issue })).map(guide => ({ ...guide, recordUrl: '/' + guide.Id })); }); }
     async preview() {
         await this.run(async () => {
             await prepare({ caseId: this.selectedCase.Id, kind: this.kind, slotId: this.slotId || null, value: this.value });

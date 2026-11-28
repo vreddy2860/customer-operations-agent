@@ -12,7 +12,7 @@ Built on [Salesforce Pronto](https://github.com/trailheadapps/pronto), with the 
 
 ## Implementation status
 
-**Deployed to a free Salesforce Developer Edition on November 27, 2026.** The core app and chat package are deployed, synthetic demo data is loaded, and **Customer Operations Agent v1 is published and active**. The Prompt Builder template is deployed as a draft. Automated tests and live conversation/evaluation runs remain deferred. See [deployment status](docs/DEPLOYMENT_STATUS.md).
+**Deployed to a free Salesforce Developer Edition on November 27, 2026.** The core app and chat package are deployed, synthetic demo data is loaded, and **Customer Operations Agent v1 is published and active**. The Prompt Builder template is published. Automated tests and live conversation/evaluation runs remain deferred. See [deployment status](docs/DEPLOYMENT_STATUS.md).
 
 | Area | In this repository | Needs an org / follow-up |
 | --- | --- | --- |
@@ -22,9 +22,19 @@ Built on [Salesforce Pronto](https://github.com/trailheadapps/pronto), with the 
 | Operator confirmation | Pending operations, 15-minute expiry, owner checks, replay handling, case/slot locks | Runtime verification deferred |
 | Agentforce | Employee agent v1 published and active; chat deployed and permission set assigned | Open with `./bin/support chat`; runtime verification pending |
 | Flow | Autolaunched preparation flow with a fault path | Available to Flow Builder after core deploy |
-| Prompt Builder | Draft Flex template deployed with case + CRM-guide inputs | Preview, publish, and wire the template into the agent |
-| Data 360 | Synthetic external-profile CSV and [configuration plan](docs/DATA_360.md) | Ingestion, mappings, identity resolution, search/retriever, and integration are not implemented |
+| Prompt Builder | Case + CRM-guide template published; draft controller/action added | Deploy the workspace upgrade; exercise generated responses |
+| Data 360 | Provisioning started; exact-case profile adapter and synthetic CSV supplied | Finish setup/ingestion and actual schema configuration; identity resolution/search remain later work |
 | Evaluation | Future work described in [scope and roadmap](docs/PROJECT_SCOPE.md) | No evaluation runs or measured success percentages |
+
+## Presentation workspace
+
+The demo upgrade adds one workspace with shared case selection, embedded chat, source-linked Prompt Builder drafts, Flow-based preparation, operator confirmation, and a Data 360 profile connection.
+
+```bash
+./bin/support demo
+```
+
+See the [5–7 minute presentation walkthrough](docs/demo/PRESENTATION.md) and [Data 360 demo setup](docs/DEMO_DATA360_SETUP.md). The upgraded workspace package is currently awaiting Salesforce metadata deployment while the org finishes Data Cloud setup. The enhanced core console/Flow path and published prompt template have deployed successfully. Data 360 source ingestion and profile configuration remain pending; no connected-profile result is claimed yet.
 
 ## Quick start
 

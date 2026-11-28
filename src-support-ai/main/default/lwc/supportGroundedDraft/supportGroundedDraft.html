@@ -1,0 +1,7 @@
+<template><section class="draft">
+    <p class="eyebrow">EVIDENCE-BASED DRAFT</p><h2>Prepare a customer response</h2>
+    <template lwc:if={busy}><p role="status">Preparing a draft from the selected case and reference…</p></template>
+    <template lwc:if={error}><p class="error" role="alert">{error}</p></template>
+    <template lwc:if={result}><p class="text">{result.text}</p><a href={sourceLink} target="_blank" rel="noopener">Source: {result.guideName} · version {result.version} ↗</a><p class="hint">Review this generated draft against the source. No case changes have been made.</p></template>
+    <template lwc:else><p class="hint">Retrieve support references, then choose “Draft a response” on the relevant guide.</p></template>
+</section></template>

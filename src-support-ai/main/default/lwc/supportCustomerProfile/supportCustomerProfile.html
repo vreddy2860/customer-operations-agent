@@ -1,0 +1,10 @@
+<template><section class="profile">
+    <div class="heading"><div><p class="eyebrow">CUSTOMER ENRICHMENT</p><h2>External support profile</h2></div><span class="badge">Data 360</span></div>
+    <template lwc:if={busy}><p role="status">Retrieving the selected customer’s profile…</p></template>
+    <template lwc:if={profile}>
+        <template lwc:if={connected}><div class="fields"><div><span>SUPPORT TIER</span><strong>{profile.tier}</strong></div><div><span>PRODUCT</span><strong>{profile.product}</strong></div><div><span>SOURCE PROFILE</span><strong>{profile.profileId}</strong></div><div><span>SOURCE UPDATED</span><strong>{profile.updatedAt}</strong></div></div></template>
+        <p class="hint">{profile.message}</p>
+        <template lwc:if={connected}><p class="hint">Enrichment provides context. Current Salesforce records determine appointment availability and case changes.</p></template>
+    </template>
+    <lightning-button label="Refresh profile" onclick={reload} disabled={busy}></lightning-button>
+</section></template>

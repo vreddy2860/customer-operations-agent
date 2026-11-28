@@ -17,7 +17,17 @@ public with sharing class SupportConsoleController {
     public static List<Support_Guide__c> findGuides(String issue) { return SupportContextService.guides(issue); }
     @AuraEnabled
     public static Pending_Operation__c prepare(Id caseId, String kind, Id slotId, String value) {
-        return SupportOperationService.prepare(caseId,kind,slotId,value);
+        // Both the console and the agent use the deployed Flow orchestration.
+        // Flow calls the typed Apex adapter; the service owns mutation invariants.
+        Flow.Interview interview = Flow.Interview.createInterview('Prepare_Support_Operation',
+            new Map<String,Object>{'caseId'=>String.valueOf(caseId), 'kind'=>kind,
+                'slotId'=>slotId == null ? null : String.valueOf(slotId), 'value'=>value});
+        interview.start();
+        if ((Boolean) interview.getVariableValue('isSuccess') != true) {
+            throw new AuraHandledException(String.valueOf(interview.getVariableValue('message')));
+        }
+        return (Pending_Operation__c) JSON.deserialize(
+            String.valueOf(interview.getVariableValue('recordsJson')), Pending_Operation__c.class);
     }
     @AuraEnabled
     public static String confirm(Id operationId) { return SupportOperationService.confirm(operationId); }

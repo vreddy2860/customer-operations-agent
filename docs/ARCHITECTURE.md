@@ -28,7 +28,7 @@ flowchart TD
 
 `src-support` contains the core app. It does not reference any Pronto business object. Deploy it independently before optional AI features. Retained Pronto packages are not part of the narrow core deployment.
 
-`src-support-ai` contains the employee-agent definition, optional chat UI, bridge controller, and private conversation control object. The agent uses the same services as the core console through four typed invocable actions. `src-support-prompts` contains a separate draft Prompt Builder template, so model availability does not prevent deploying the core or agent.
+`src-support-ai` contains the employee-agent definition, optional chat UI, bridge controller, and private conversation control object. The agent uses the same services as the core console through narrow invocable and Flow actions. `src-support-prompts` contains a separate published Prompt Builder template, so model availability does not prevent deploying the core or agent.
 
 ## Data model
 
@@ -83,6 +83,16 @@ The bridge uses Salesforce's documented `generateAiAgentResponse` action version
 - Handoffs create records for review. They do not deliver messages, notify staff, or implement live Omni-Channel transfers.
 - Interactive invocable adapters reject multi-request batches explicitly. They are not ready for record-triggered bulk workloads.
 - The demo permission set grants object edits used by user-mode DML. A production design should further restrict direct slot/appointment/handoff changes and apply reviewed service authority.
-- Prompt Builder is supplied as a draft asset. Agent use of the published prompt is a separate Builder configuration step.
-- Data 360 enrichment/retrieval is planned and not connected to Apex or the agent in this version.
+- The published prompt template has a new Apex/LWC entry point and a dedicated agent action in the presentation upgrade.
+- The presentation upgrade adds a Data 360 query adapter for LWC/agent use; source ingestion and actual schema configuration remain required.
 - Deployment/activation receipts exist for the current Developer Edition. Automated tests, security review, conversation runs, and evaluation measurements remain pending.
+
+## Presentation workspace upgrade
+
+`supportDemoWorkspace` composes the existing core console with `supportAgentChat`, `supportGroundedDraft`, and `supportCustomerProfile`. The selected case is shared by LWC properties and events. Switching cases resets the conversation; agent replies refresh pending operations and saved outcomes. AI operations disable conflicting case/action controls while in progress. The original standalone core and chat tabs remain available.
+
+The enhanced `SupportConsoleController.prepare` runs `Prepare_Support_Operation` as a Flow interview. The agent's preparation action targets that same Flow. Flow invokes `SupportPrepareAction`, which delegates to the existing service. Confirmation stays on the operator-only endpoint.
+
+`SupportGroundedDraftController` validates the case and guide in user mode, invokes the published `Support_Grounded_Response` Prompt Builder template, and returns draft text plus the source guide's actual ID/name/version. `SupportDraftAction` exposes that path to the agent. It does not write business records.
+
+`SupportData360Controller` uses admin-configured schema names and current authorized case relationships to query Data 360 through `ConnectApi.CdpQuery.queryAnsiSqlV2`. The query is bounded to the exact account number and normalized contact email, with two rows maximum so ambiguity can be detected. `SupportData360Action` exposes the same result to the agent. The configuration starts disabled, and no local sample replaces a failed or unconfigured Data 360 result. Actual ingestion and configuration are required before demonstrating connected enrichment.

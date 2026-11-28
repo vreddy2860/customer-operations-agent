@@ -41,3 +41,14 @@ The first opens Support Console. The second opens Support Agent Chat. In chat, s
 - Used the required prompt-version identifier format.
 
 Authorization files, detailed CLI logs, org setting snapshots, and credentials remain outside tracked source. No resume PDFs or account credentials are published.
+
+## Presentation upgrade in progress
+
+- Enhanced core console deployed with a shared-workspace extension point, source guide links, and Flow-based preparation.
+- Prompt template published successfully; new source includes an Apex/LWC drafting path and an agent drafting action.
+- Data Cloud setup started by the user. The default data-space API now responds, but the setup UI still shows model/package/metadata initialization in progress. API availability alone does not establish complete provisioning.
+- The upgraded AI/workspace package is queued in Salesforce. It includes the unified workspace, draft controller, and Data 360 adapter.
+- The synthetic profile CSV has not yet been ingested or configured in the app.
+- Existing user access reached the Data 360 API after provisioning began; no additional Data Cloud administrator assignment was made.
+
+Tests and live generation/evaluation remain deferred. These states will be updated after Salesforce completes deployment and real ingestion.

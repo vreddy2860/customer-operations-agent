@@ -1,0 +1,7 @@
+<template>
+    <c-support-agent-console oncasechange={selectCase} interaction-locked={interactionLocked} enhanced ondraftrequest={draftFromGuide}>
+        <c-support-customer-profile slot="customer-profile" case-id={caseId}></c-support-customer-profile>
+        <c-support-agent-chat slot="assistant" embedded case-id={caseId} external-busy={draftBusy} onresponse={refreshAfterAgent} onbusychange={agentState}></c-support-agent-chat>
+        <c-support-grounded-draft slot="response-draft" case-id={caseId} onbusychange={draftState}></c-support-grounded-draft>
+    </c-support-agent-console>
+</template>

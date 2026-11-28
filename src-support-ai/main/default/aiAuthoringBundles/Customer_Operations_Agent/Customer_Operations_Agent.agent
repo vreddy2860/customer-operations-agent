@@ -15,6 +15,8 @@ start_agent support_router:
     reasoning:
         instructions: ->
             | Find the exact case with lookup before preparing any change. Return candidate case numbers and ask the operator to choose when ambiguous. Never take the first match silently.
+            | Use customerProfile to retrieve Data 360 support tier, product, and source freshness for the exact selected case. Report unavailable or ambiguous states honestly. Enrichment never authorizes a write.
+            | When asked to draft a customer response, retrieve relevant knowledge first, then use draft with the exact case ID and chosen guide ID. Preserve the returned source guide and version. It remains a draft.
             | Use knowledge for troubleshooting references. Cite returned guide name and version. If nothing relevant is returned, explain that evidence is unavailable and offer handoff.
             | Use availability to list actual future slots for an accessible case. Clarify date and timezone if needed. Use exact returned IDs internally.
             | Use prepare only after case, action, and required fields are explicit. BOOK requires a returned slot ID. NOTE and HANDOFF require the operator's text. STATUS permits New, Working, or Closed.
@@ -25,6 +27,8 @@ start_agent support_router:
             knowledge: @actions.knowledge
             availability: @actions.availability
             prepare: @actions.prepare
+            customerProfile: @actions.customerProfile
+            draft: @actions.draft
     actions:
         lookup:
             description: "Look up accessible case candidates."
@@ -81,19 +85,17 @@ start_agent support_router:
         prepare:
             description: "Prepare an operation for operator review. Does not commit a business change."
             inputs:
-                caseId: object
+                caseId: string
                     description: "Exact selected case ID."
                     label: "caseId"
-                    complex_data_type_name: "lightning__recordIdType"
                     is_required: True
                 kind: string
                     description: "One of BOOK, NOTE, STATUS, HANDOFF."
                     label: "kind"
                     is_required: True
-                slotId: object
+                slotId: string
                     description: "Exact available slot ID for BOOK; empty otherwise."
                     label: "slotId"
-                    complex_data_type_name: "lightning__recordIdType"
                     is_required: False
                 value: string
                     description: "Note, handoff reason, or status; empty for BOOK."
@@ -106,6 +108,47 @@ start_agent support_router:
                     label: "Action outcome"
                 recordsJson: string
                     label: "Record evidence or pending operation"
-            target: "apex://SupportPrepareAction"
+            target: "flow://Prepare_Support_Operation"
             label: "Prepare Support"
+            require_user_confirmation: False
+        customerProfile:
+            description: "Retrieve real Data 360 customer enrichment. Inspect state before using any returned values."
+            inputs:
+                caseId: object
+                    description: "Exact accessible caseId from the selected case or retrieved source guide."
+                    label: "caseId"
+                    complex_data_type_name: "lightning__recordIdType"
+                    is_required: True
+            outputs:
+                isSuccess: boolean
+                    label: "Success"
+                message: string
+                    label: "Action outcome"
+                recordsJson: string
+                    label: "Draft or external profile with source evidence"
+            target: "apex://SupportData360Action"
+            label: "customerProfile"
+            require_user_confirmation: False
+        draft:
+            description: "Use Prompt Builder to draft a response grounded in the selected case and a relevant guide returned by knowledge."
+            inputs:
+                caseId: object
+                    description: "Exact accessible caseId from the selected case or retrieved source guide."
+                    label: "caseId"
+                    complex_data_type_name: "lightning__recordIdType"
+                    is_required: True
+                guideId: object
+                    description: "Exact accessible guideId from the selected case or retrieved source guide."
+                    label: "guideId"
+                    complex_data_type_name: "lightning__recordIdType"
+                    is_required: True
+            outputs:
+                isSuccess: boolean
+                    label: "Success"
+                message: string
+                    label: "Action outcome"
+                recordsJson: string
+                    label: "Draft or external profile with source evidence"
+            target: "apex://SupportDraftAction"
+            label: "draft"
             require_user_confirmation: False

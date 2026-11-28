@@ -22,6 +22,9 @@ case "${1:-help}" in
   deploy) "$SUPPORT_SF" project deploy start --source-dir src-support --target-org "$SUPPORT_ORG" --test-level NoTestRun --wait 20 ;;
   seed) "$SUPPORT_SF" apex run --file scripts/support/seed.apex --target-org "$SUPPORT_ORG" ;;
   open) "$SUPPORT_SF" org open --target-org "$SUPPORT_ORG" --path lightning/n/Support_Console ;;
+  flows) "$SUPPORT_SF" org open --target-org "$SUPPORT_ORG" --path lightning/setup/Flows/home ;;
+  data360) "$SUPPORT_SF" org open --target-org "$SUPPORT_ORG" --path lightning/o/DataStream/list ;;
+  demo) "$SUPPORT_SF" org open --target-org "$SUPPORT_ORG" --path lightning/n/Support_Workspace ;;
   chat) "$SUPPORT_SF" org open --target-org "$SUPPORT_ORG" --path lightning/n/Support_Agent_Chat ;;
   deploy-ai) "$SUPPORT_SF" project deploy start --source-dir src-support-ai --target-org "$SUPPORT_ORG" --test-level NoTestRun --wait 20 ;;
   publish-ai) node bin/publish-support-agent.mjs "$SUPPORT_SF" "$SUPPORT_ORG" ;;
@@ -29,5 +32,5 @@ case "${1:-help}" in
   deploy-prompts) "$SUPPORT_SF" project deploy start --source-dir src-support-prompts --target-org "$SUPPORT_ORG" --test-level NoTestRun --wait 20 ;;
   permissions) "$SUPPORT_SF" org assign permset --name Customer_Operations_Support --target-org "$SUPPORT_ORG" ;;
   ai-permissions) "$SUPPORT_SF" org assign permset --name Customer_Operations_AI --target-org "$SUPPORT_ORG" ;;
-  *) echo 'Usage: ./bin/support {login|deploy|permissions|seed|open|chat|deploy-ai|ai-permissions|publish-ai|activate-ai|deploy-prompts}' ;;
+  *) echo 'Usage: ./bin/support {login|deploy|permissions|seed|open|demo|flows|data360|chat|deploy-ai|ai-permissions|publish-ai|activate-ai|deploy-prompts}' ;;
 esac
