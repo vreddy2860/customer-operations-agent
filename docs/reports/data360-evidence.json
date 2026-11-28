@@ -1,0 +1,124 @@
+{
+  "scope": "Actual Data 360 metadata and direct model query; no test double",
+  "model": "Northstar_Support_Profile__dlm",
+  "category": "PROFILE",
+  "dataSpace": "default",
+  "fields": [
+    {
+      "name": "CRMAccountNumber__c",
+      "type": "Text",
+      "primaryKey": false
+    },
+    {
+      "name": "ContactEmail__c",
+      "type": "Text",
+      "primaryKey": false
+    },
+    {
+      "name": "Product__c",
+      "type": "Text",
+      "primaryKey": false
+    },
+    {
+      "name": "ProfileId__c",
+      "type": "Text",
+      "primaryKey": true
+    },
+    {
+      "name": "SourceUpdatedAt__c",
+      "type": "DateTime",
+      "primaryKey": false
+    },
+    {
+      "name": "SupportTier__c",
+      "type": "Text",
+      "primaryKey": false
+    }
+  ],
+  "mapping": {
+    "source": "Northstar_Support_Profiles__dll",
+    "target": "Northstar_Support_Profile__dlm",
+    "mappedFields": [
+      {
+        "developerName": "profile_id__c_fieldmap_ProfileId__c",
+        "sourceFieldDeveloperName": "profile_id__c",
+        "targetFieldDeveloperName": "ProfileId__c"
+      },
+      {
+        "developerName": "contact_email__c_fieldmap_ContactEmail__c",
+        "sourceFieldDeveloperName": "contact_email__c",
+        "targetFieldDeveloperName": "ContactEmail__c"
+      },
+      {
+        "developerName": "crm_account_number__c_fieldmap_CRMAccountNumber__c",
+        "sourceFieldDeveloperName": "crm_account_number__c",
+        "targetFieldDeveloperName": "CRMAccountNumber__c"
+      },
+      {
+        "developerName": "DataSource__c_fieldmap_DataSource__c",
+        "sourceFieldDeveloperName": "DataSource__c",
+        "targetFieldDeveloperName": "DataSource__c"
+      },
+      {
+        "developerName": "product__c_fieldmap_Product__c",
+        "sourceFieldDeveloperName": "product__c",
+        "targetFieldDeveloperName": "Product__c"
+      },
+      {
+        "developerName": "updated_at__c_fieldmap_SourceUpdatedAt__c",
+        "sourceFieldDeveloperName": "updated_at__c",
+        "targetFieldDeveloperName": "SourceUpdatedAt__c"
+      },
+      {
+        "developerName": "DataSourceObject__c_fieldmap_DataSourceObject__c",
+        "sourceFieldDeveloperName": "DataSourceObject__c",
+        "targetFieldDeveloperName": "DataSourceObject__c"
+      },
+      {
+        "developerName": "support_tier__c_fieldmap_SupportTier__c",
+        "sourceFieldDeveloperName": "support_tier__c",
+        "targetFieldDeveloperName": "SupportTier__c"
+      },
+      {
+        "developerName": "InternalOrganization__c_fieldmap_InternalOrganization__c",
+        "sourceFieldDeveloperName": "InternalOrganization__c",
+        "targetFieldDeveloperName": "InternalOrganization__c"
+      },
+      {
+        "developerName": "KQ_profile_id__c_fieldmap_KQ_ProfileId__c",
+        "sourceFieldDeveloperName": "KQ_profile_id__c",
+        "targetFieldDeveloperName": "KQ_ProfileId__c"
+      }
+    ]
+  },
+  "query": {
+    "rowCount": 1,
+    "data": [
+      [
+        "PROFILE-001",
+        "Premium",
+        "NS-100"
+      ]
+    ],
+    "metadata": {
+      "SupportTier__c": {
+        "placeInOrder": 1,
+        "type": "VARCHAR",
+        "typeCode": 12
+      },
+      "Product__c": {
+        "placeInOrder": 2,
+        "type": "VARCHAR",
+        "typeCode": 12
+      },
+      "ProfileId__c": {
+        "placeInOrder": 0,
+        "type": "VARCHAR",
+        "typeCode": 12
+      }
+    },
+    "verifiedAt": "2026-11-28T03:49:27.604958736Z"
+  },
+  "applicationSource": "Northstar_Support_Profiles__dll",
+  "applicationRetrievalEvidence": "live-workflows.json"
+}

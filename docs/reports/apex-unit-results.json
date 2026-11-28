@@ -1,0 +1,243 @@
+{
+  "scope": "Apex unit tests: isolated Salesforce test records, System.runAs permission tests, explicit test-only external-provider doubles",
+  "deploymentId": "0Afg700000LeuiXCAR",
+  "deploymentStatus": "Succeeded",
+  "completedAt": "2026-11-28T03:49:15.000Z",
+  "testLevel": "RunSpecifiedTests",
+  "testsRun": 30,
+  "failures": 0,
+  "coveredLines": 320,
+  "executableLines": 345,
+  "coverageWarnings": [],
+  "coverage": [
+    {
+      "class": "SupportOperationService",
+      "coveredLines": 82,
+      "executableLines": 84,
+      "coveragePercent": 97.62
+    },
+    {
+      "class": "SupportPrepareAction",
+      "coveredLines": 15,
+      "executableLines": 16,
+      "coveragePercent": 93.75
+    },
+    {
+      "class": "SupportLookupAction",
+      "coveredLines": 16,
+      "executableLines": 16,
+      "coveragePercent": 100.0
+    },
+    {
+      "class": "SupportKnowledgeAction",
+      "coveredLines": 16,
+      "executableLines": 16,
+      "coveragePercent": 100.0
+    },
+    {
+      "class": "SupportAgentChatController",
+      "coveredLines": 33,
+      "executableLines": 44,
+      "coveragePercent": 75.0
+    },
+    {
+      "class": "SupportData360Action",
+      "coveredLines": 10,
+      "executableLines": 10,
+      "coveragePercent": 100.0
+    },
+    {
+      "class": "SupportAvailabilityAction",
+      "coveredLines": 16,
+      "executableLines": 16,
+      "coveragePercent": 100.0
+    },
+    {
+      "class": "SupportConsoleController",
+      "coveredLines": 24,
+      "executableLines": 25,
+      "coveragePercent": 96.0
+    },
+    {
+      "class": "SupportContextService",
+      "coveredLines": 22,
+      "executableLines": 22,
+      "coveragePercent": 100.0
+    },
+    {
+      "class": "SupportData360Controller",
+      "coveredLines": 53,
+      "executableLines": 57,
+      "coveragePercent": 92.98
+    },
+    {
+      "class": "SupportDraftAction",
+      "coveredLines": 10,
+      "executableLines": 10,
+      "coveragePercent": 100.0
+    },
+    {
+      "class": "SupportGroundedDraftController",
+      "coveredLines": 23,
+      "executableLines": 29,
+      "coveragePercent": 79.31
+    }
+  ],
+  "tests": [
+    {
+      "class": "CustomerOperationsAdaptersTest",
+      "method": "agentProfileAndDraftActionsReturnEvidenceAndErrors",
+      "timeMs": 231
+    },
+    {
+      "class": "CustomerOperationsAdaptersTest",
+      "method": "caseSwitchAndEmptyMessageCannotReuseConversation",
+      "timeMs": 266
+    },
+    {
+      "class": "CustomerOperationsAdaptersTest",
+      "method": "chatBindsSessionToCaseAndCarriesConversationId",
+      "timeMs": 292
+    },
+    {
+      "class": "CustomerOperationsAdaptersTest",
+      "method": "chatHandlesSupportedTextFormatsWithoutInventingSuccess",
+      "timeMs": 267
+    },
+    {
+      "class": "CustomerOperationsAdaptersTest",
+      "method": "disabledProfileConnectionDoesNotCallTransport",
+      "timeMs": 1083
+    },
+    {
+      "class": "CustomerOperationsAdaptersTest",
+      "method": "draftReceivesExactAuthorizedRecordsAndReturnsTheirEvidence",
+      "timeMs": 206
+    },
+    {
+      "class": "CustomerOperationsAdaptersTest",
+      "method": "emptyProviderResultsFailInsteadOfReportingGeneratedSuccess",
+      "timeMs": 95
+    },
+    {
+      "class": "CustomerOperationsAdaptersTest",
+      "method": "inaccessibleCrmCaseNeverReachesAnyExternalProvider",
+      "timeMs": 1170
+    },
+    {
+      "class": "CustomerOperationsAdaptersTest",
+      "method": "invalidConfiguredSqlIdentifierIsRejectedBeforeQuery",
+      "timeMs": 176
+    },
+    {
+      "class": "CustomerOperationsAdaptersTest",
+      "method": "missingCrmLinkDoesNotQueryAnotherCustomer",
+      "timeMs": 204
+    },
+    {
+      "class": "CustomerOperationsAdaptersTest",
+      "method": "missingGuideFailsBeforeGeneration",
+      "timeMs": 163
+    },
+    {
+      "class": "CustomerOperationsAdaptersTest",
+      "method": "profileMissingAmbiguousAndFailureNeverInventEnrichment",
+      "timeMs": 208
+    },
+    {
+      "class": "CustomerOperationsAdaptersTest",
+      "method": "profileQueryIsScopedAndPreservesSource",
+      "timeMs": 163
+    },
+    {
+      "class": "CustomerOperationsAdaptersTest",
+      "method": "profileSqlLiteralsAreEscaped",
+      "timeMs": 222
+    },
+    {
+      "class": "CustomerOperationsAdaptersTest",
+      "method": "promptProviderContractUsesExactTemplateInputNames",
+      "timeMs": 124
+    },
+    {
+      "class": "CustomerOperationsServiceTest",
+      "method": "agentReadActionsPreserveTypedOutcomesAndRejectBatches",
+      "timeMs": 354
+    },
+    {
+      "class": "CustomerOperationsServiceTest",
+      "method": "anotherOperatorCannotConfirmSomeoneElsesOperation",
+      "timeMs": 1129
+    },
+    {
+      "class": "CustomerOperationsServiceTest",
+      "method": "bookingReservesExactlyOneSlotAndReplaysSafely",
+      "timeMs": 799
+    },
+    {
+      "class": "CustomerOperationsServiceTest",
+      "method": "canceledAndExpiredPreviewsCannotCommit",
+      "timeMs": 598
+    },
+    {
+      "class": "CustomerOperationsServiceTest",
+      "method": "changedCaseVersionRejectsPreview",
+      "timeMs": 506
+    },
+    {
+      "class": "CustomerOperationsServiceTest",
+      "method": "deniedAgentReadActionsReturnFailureWithoutRecords",
+      "timeMs": 263
+    },
+    {
+      "class": "CustomerOperationsServiceTest",
+      "method": "fullSlotRejectsWithoutAppointment",
+      "timeMs": 537
+    },
+    {
+      "class": "CustomerOperationsServiceTest",
+      "method": "handoffCreatesTraceableOpenRequest",
+      "timeMs": 627
+    },
+    {
+      "class": "CustomerOperationsServiceTest",
+      "method": "invalidInputsAndInteractiveBatchAreRejected",
+      "timeMs": 353
+    },
+    {
+      "class": "CustomerOperationsServiceTest",
+      "method": "lookupAndEvidenceUseAccessibleRecords",
+      "timeMs": 555
+    },
+    {
+      "class": "CustomerOperationsServiceTest",
+      "method": "missingPermissionsDenyReadsAndPreparation",
+      "timeMs": 299
+    },
+    {
+      "class": "CustomerOperationsServiceTest",
+      "method": "operatorCannotForgeControlStateThroughUserModeDml",
+      "timeMs": 472
+    },
+    {
+      "class": "CustomerOperationsServiceTest",
+      "method": "preparationFlowDoesNotWriteCaseAndConfirmationIsIdempotent",
+      "timeMs": 635
+    },
+    {
+      "class": "CustomerOperationsServiceTest",
+      "method": "secondBookingForCaseIsRejected",
+      "timeMs": 793
+    },
+    {
+      "class": "CustomerOperationsServiceTest",
+      "method": "statusUpdateChangesOnlyAllowedField",
+      "timeMs": 610
+    }
+  ],
+  "limitations": [
+    "Provider contract tests use explicit doubles. See separate real-org live and browser evidence.",
+    "Serial replay/capacity/stale-case tests do not establish concurrent load performance.",
+    "Tests do not establish production readiness or a 300-scenario evaluation."
+  ]
+}

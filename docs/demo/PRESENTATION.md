@@ -1,67 +1,67 @@
-# Northstar support demo
+# Salesforce FDE interview rehearsal
 
-Target length: 5–7 minutes. Use synthetic cases and profiles only.
+**[Open Northstar Support Workspace](https://orgfarm-a59af1a731-dev-ed.develop.lightning.force.com/lightning/n/Support_Workspace)** or run `./bin/support demo`. This is the deployed application, with actual CRM records, ingested Data 360 profiles, live Agentforce and Prompt Builder.
 
-## Opening: the customer problem (30 seconds)
+Use the 45-minute interview as a conversation. Prepare a 10–12 minute live journey and deeper technical explanations for the remaining time. Adjust to the interviewer's agenda.
 
-“A support operator needs customer context, relevant troubleshooting evidence, and a clear way to act. This workspace brings those together while keeping the final CRM change under operator control.”
+## Suggested 45-minute allocation
 
-Open `./bin/support demo` (after the workspace package finishes deployment) and select the power case for **Summit Labs**. Distinguish it from **Summit Labs West** instead of choosing a similarly named customer implicitly.
+| Time | Focus |
+| --- | --- |
+| 0–4 min | Customer problem, operational constraints, success criteria |
+| 4–10 min | Architecture and platform decisions |
+| 10–22 min | Live end-to-end workflow |
+| 22–32 min | Apex/Flow/LWC/Data 360 implementation deep dive |
+| 32–38 min | Measured tests, permission boundaries, failure handling |
+| 38–45 min | Tradeoffs, next steps and questions |
 
-## LWC and Apex: one selected case (45 seconds)
+Opening: “A support operator needs the right customer context, relevant evidence and a reliable way to act. I adapted Salesforce Pronto's layering into an equipment-support workspace. The agent can retrieve and prepare; Apex enforces the separate operator confirmation step.”
 
-Show the customer, contact, case status, and description. The selected case is shared with the embedded agent; changing it starts a separate conversation context. The server rechecks access to case records.
+Clearly state that Northstar, its customers, guides and equipment are synthetic learning data. Salesforce supplies the managed platform/LLM runtime. Explain which modules you added and the original Apache-licensed Pronto base.
 
-Code to show if asked:
+## Live journey: 10–12 minutes
 
-- `supportDemoWorkspace`: composes case console, agent chat, enrichment, and draft components.
-- `SupportContextService.requireCase`: validates the selected case and reads CRM in user mode.
-- `SupportConsoleController.loadCase`: returns current case, slots, pending previews, and saved outcomes.
+1. **Select the exact customer (1 minute).** Search `FDE DEMO` and choose the fresh NS-100 power case for Summit Labs. Distinguish it from Summit Labs West. Show Account, Contact, current status and description. The selected Case is shared across the LWC components.
+2. **Show actual Data 360 context (1 minute).** The card should show PROFILE-001, Premium, NS-100 and a source timestamp. Explain exact account-number/email linkage. Open the Northstar Support Profiles stream and its model mapping in another tab. CRM remains authoritative for current case state and write authorization.
+3. **Run live Agentforce (2 minutes).** Ask: “Summarize this selected case and retrieve its actual Data 360 profile. Include the support tier and product. Make no changes.” Explain that the chat invokes the active employee agent with the authenticated operator context.
+4. **Ground a response (2 minutes).** Retrieve `power` references; show the source record and version. Click **Draft a response**. Show the generated draft and its source link. Explain the published Prompt Builder template's actual Case/Guide inputs. Review its prose; citations alone do not prove every sentence is supported.
+5. **Show the agent-to-Flow path (2 minutes).** Ask: `For the selected case, prepare a NOTE with the exact text "Reviewed NS-100 power guidance with customer". Do not confirm or commit it.` Inspect the new pending preview in the same workspace. Show that Description is unchanged, then click **Confirm this change** and show the saved note.
+6. **Confirm a booking (2 minutes).** Use the action form: Book support appointment → future slot → Prepare change preview. Show exact case/time and separate confirmation. Confirm and show the Scheduled appointment under Recorded outcomes. The form uses the same preparation Flow as the agent.
+7. **Escalate honestly (1 minute).** Prepare and confirm a human handoff with a specific reason. Show its Open status. This is a traceable review request; no live employee transfer or notification is claimed.
 
-## Data 360: real enrichment (60 seconds)
+A status change is a useful optional action: choose Change case status → Working → preview → confirm → show the real Case status.
 
-Only demonstrate this as connected after ingestion and configuration finish. Use `./bin/support data360`. Show the uploaded synthetic support-profile stream, its Data Lake Object, any configured Data Model mapping, and the workspace profile card. Explain the account-number plus contact-email link and source update timestamp.
+## Code and platform tabs to prepare
 
-“Data 360 supplies support-profile context from the ingested source. Salesforce CRM remains authoritative for the current case and slot capacity.”
+| Artifact | What to explain |
+| --- | --- |
+| `supportDemoWorkspace` | Composition, shared selected Case, component events and busy state |
+| `SupportContextService` | Bounded lookup, accessible Case validation, explicit user-mode queries |
+| `Prepare_Support_Operation` in Flow Builder | Inputs, typed Apex action, outputs and fault path; both UI and agent use it |
+| `SupportOperationService` | Stored preview, 15-minute expiry, owner and Case version, allowlist, locks and idempotent result |
+| `SupportData360Controller` | Current CRM linkage, actual query, LIMIT 2, exact match/ambiguous/unavailable handling |
+| Northstar Data Stream / custom DMO | Real ingestion, six mapped fields, direct model query; no identity resolution claim |
+| `Support_Grounded_Response` in Prompt Builder | Published version, Case/Guide grounding, registered application configuration, model |
+| Agent Script / Agentforce Builder | Six narrow actions, managed model, active v2; confirmation action deliberately absent |
+| [Readiness report](../reports/INTERVIEW_READINESS.md) | 30 Apex, 16 live API, 4 agent workflow, 8 browser checks; exact limits |
+| GitHub | Pronto attribution, additive support packages, reproducible source and sanitized evidence |
 
-If the card says enrichment is unavailable, say that provisioning/ingestion is pending. Do not describe a local sample or configured adapter as successful Data 360 retrieval. Identity resolution and vector search are separate capabilities and must not be claimed without their own configured artifacts.
+## Engineering explanations worth rehearsing
 
-## Agentforce and Prompt Builder: explain with evidence (60 seconds)
+- **Why Flow plus Apex?** Flow makes preparation orchestration visible to admins; Apex centralizes authorization, state invariants and atomic confirmation. LWC supplies a usable operator workspace. No business write is authorized by agent prose.
+- **Why a stored operation?** Confirmation references the saved operation ID, not revised fields supplied by the browser or an agent-generated approval flag. Ownership, expiry and current access are checked again. A stale Case requires a new preview.
+- **Why locks and an operation key?** Locking the operation/case/slot serializes the service's critical section. Repeating confirmation returns the stored outcome; booking has a unique operation key. Serial conflicts and replay are tested; load/concurrent-race performance is not measured.
+- **What does Data 360 add?** An ingested external profile and a mapped model supply source-backed tier/product context. The app currently queries the verified DLO directly; the DMO is separately queryable. This is exact-key enrichment, not unified-person identity resolution or vector search.
+- **Where is grounding?** CRM support Guide + Case fields feed Prompt Builder; guide identity/version comes back with a source link. The agent's separate Data 360 action supplies profile context. Avoid describing the prompt as a configured Data 360 vector retriever.
+- **How did testing change the design?** Minimum-access tests found missing Case.Subject FLS. Live testing found the required Prompt Builder application name and an Aura-only exception in the service. Each was corrected, deployed and rerun. Use the report for evidence.
+- **What comes next?** Production role/entitlement design, stricter per-conversation tool scope, concurrent contention tests, real human routing, scheduling lifecycle, and a versioned agent evaluation suite.
 
-In embedded chat, ask:
+## Rehearsal preparation and fallback
 
-> Summarize the selected case and retrieve the customer’s Data 360 support profile. Explain any missing information.
+Open workspace, Agentforce Builder, Flow Builder, Prompt Builder, Data Streams and GitHub tabs before the interview. Use a fresh case without a scheduled appointment. `./bin/support seed` adds future slots without resetting existing reservations if dates have expired. The verification runners also leave an unbooked `FDE DEMO` case.
 
-Retrieve references using `power`, open the source guide, and choose **Draft a response**. Show the generated draft beside its source guide/version. Alternatively ask the agent to draft a response after retrieving the relevant guide.
+Run one conversation and one generation at a time within the included free-org allocations. Avoid a long bulk run immediately before the interview. A fresh conversation helps if an old session expires.
 
-Show the `Support_Grounded_Response` template in Prompt Builder. Its inputs are the selected Case and accessible Support Guide. It generates a draft and has no business-record write action.
+If a provider is unavailable, acknowledge its actual error and use the direct console controls to show real CRM → Flow → preview → operator confirmation → persisted result. Source references remain readable without generation. Describe this as the direct application fallback; do not pretend it is a live agent interaction. The current verified org does support Agentforce activation and actual execution.
 
-A displayed source is a reference for review; it does not by itself prove every generated sentence is supported.
-
-## Flow and Apex: prepare, review, confirm (90 seconds)
-
-Ask for available appointment slots, then prepare a booking for a specific returned slot. The pending preview appears in the same workspace after the agent reply. The console action form can prepare the same operation if you prefer a deterministic presentation path.
-
-Use `./bin/support flows`, then open Flow Builder for **Prepare Support Operation**. Show the inputs, typed Apex action, outputs, and fault route. Both the agent and the console use this Flow for preparation. The Flow calls `SupportPrepareAction`, which delegates to `SupportOperationService`.
-
-Return to the console. Show the exact case and appointment time, then click **Confirm this change**. Inspect the saved appointment in Recorded outcomes and the Salesforce record.
-
-“The agent prepared an operation. The authenticated operator confirmed its stored preview. Apex rechecks current case and slot state, applies the change, and records the outcome.”
-
-Mention pending-operation expiry, repeat-confirmation handling, and slot locking as implemented design controls. Automated correctness/concurrency tests remain deferred; do not present unrun tests as evidence.
-
-## Handoff and close (45 seconds)
-
-Prepare a human handoff with a specific reason and confirm it. Show the open handoff record.
-
-“This creates a traceable request for human review. It does not claim that a live employee has accepted a transfer.”
-
-Finish with GitHub attribution: this is a Northstar equipment-support extension built from Salesforce Pronto patterns, with the original source/license retained. Explain which modules you added and which Salesforce services provide the managed platform.
-
-## Before presenting
-
-- Open the unified workspace, Flow Builder, Prompt Builder, Data Streams, and GitHub in separate tabs.
-- Make sure synthetic slots are still in the future; `./bin/support seed` adds future slots without resetting reservations.
-- Choose a case without an existing scheduled appointment, or demonstrate the existing saved appointment instead.
-- Use one small conversation and one draft at a time within the free org's included allocations.
-- Do not claim 300-scenario results, accuracy improvements, production use, or unfinished Data 360 capabilities.
+Do not claim production usage, 300 evaluated scenarios, a 68%→89% result, configured identity resolution, semantic search or a live human accepting the handoff. Keep the distinction between implemented controls, executed tests and future work explicit.

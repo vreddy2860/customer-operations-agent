@@ -10,8 +10,10 @@ flowchart TD
     Chat --> Bridge[SupportAgentChatController]
     Bridge --> Agent[Customer Operations employee agent]
     Agent --> Read[Lookup / availability / knowledge actions]
-    Agent --> Prepare[Prepare action]
-    Flow[Prepare Support Operation Flow] --> Prepare
+    Prepare[Prepare action]
+    Controller --> Flow[Prepare Support Operation Flow]
+    Agent --> Flow
+    Flow --> Prepare
     Read --> Context[SupportContextService]
     Prepare --> Operations[SupportOperationService]
     Controller --> Context
@@ -60,7 +62,7 @@ Business queries explicitly use `WITH USER_MODE` and classes declare `with shari
 5. It locks the case and compares its modification timestamp. Scheduling additionally locks the slot, checks current capacity/start time, and checks for an existing scheduled appointment on that case.
 6. It commits user-mode business DML and the system-owned control outcome in one Salesforce transaction. No external callout occurs while these locks are held.
 
-A unique appointment operation key and operation lock protect confirmation retries. The case lock serializes scheduling attempts on the same case; the slot lock serializes capacity consumption by different cases. These are implemented controls that still need runtime and concurrency verification.
+A unique appointment operation key and operation lock protect confirmation retries. The case lock serializes scheduling attempts on the same case; the slot lock serializes capacity consumption by different cases. Serial retry, duplicate booking, full capacity, expiry, stale-case, and actor checks pass Apex tests; actual booking/replay also passes live checks. Concurrent load/race testing remains future work.
 
 Pending-operation fields are read only in the supplied operator permission set. Narrow control-record writes run explicitly in system mode. Business-record reads/writes enforce user mode. Administrators retain the platform's normal ability to edit data and permissions; this is an admin/demo learning environment, not an isolation boundary against org administrators.
 
@@ -72,7 +74,7 @@ The chat UI first creates a server-side conversation for an accessible case. The
 
 The selected case is included as agent context. Business actions independently validate the case ID they receive; they are allowed to access any case permitted to the operator. Strictly restricting every tool call to one conversation's selected case would need an additional server-issued action context contract. The final preview is still explicit about its target case.
 
-The bridge uses Salesforce's documented `generateAiAgentResponse` action version `1.1.0`. The optional UI renders returned text as text. It does not execute generated HTML. The agent has been published and activated in the current Developer Edition. Session continuity, runtime permissions, and actual conversation output remain unverified. The first version disables duplicate UI submission; concurrent message turns from separate browser tabs are not serialized server-side.
+The bridge uses Salesforce's documented `generateAiAgentResponse` action version `1.1.0`. The optional UI renders returned text as text. It does not execute generated HTML. The agent has been published and activated in the current Developer Edition. Actual multi-turn conversations, CRM/Data 360 context, and embedded LWC responses have passed live checks. The first version disables duplicate UI submission; concurrent message turns from separate browser tabs are not serialized server-side.
 
 ## Scope limits
 
@@ -84,8 +86,8 @@ The bridge uses Salesforce's documented `generateAiAgentResponse` action version
 - Interactive invocable adapters reject multi-request batches explicitly. They are not ready for record-triggered bulk workloads.
 - The demo permission set grants object edits used by user-mode DML. A production design should further restrict direct slot/appointment/handoff changes and apply reviewed service authority.
 - The published prompt template has a new Apex/LWC entry point and a dedicated agent action in the presentation upgrade.
-- The presentation upgrade adds a Data 360 query adapter for LWC/agent use; source ingestion and actual schema configuration remain required.
-- Deployment/activation receipts exist for the current Developer Edition. Automated tests, security review, conversation runs, and evaluation measurements remain pending.
+- The presentation upgrade adds a Data 360 query adapter for LWC/agent use; the configured Northstar source is ingested and real retrieval has passed in LWC and Agentforce.
+- Deployment/activation receipts exist for the current Developer Edition. Apex, live application, and Chrome checks are recorded in [the readiness report](reports/INTERVIEW_READINESS.md). A production security review and broad agent evaluation remain future work.
 
 ## Presentation workspace upgrade
 
@@ -95,4 +97,12 @@ The enhanced `SupportConsoleController.prepare` runs `Prepare_Support_Operation`
 
 `SupportGroundedDraftController` validates the case and guide in user mode, invokes the published `Support_Grounded_Response` Prompt Builder template, and returns draft text plus the source guide's actual ID/name/version. `SupportDraftAction` exposes that path to the agent. It does not write business records.
 
-`SupportData360Controller` uses admin-configured schema names and current authorized case relationships to query Data 360 through `ConnectApi.CdpQuery.queryAnsiSqlV2`. The query is bounded to the exact account number and normalized contact email, with two rows maximum so ambiguity can be detected. `SupportData360Action` exposes the same result to the agent. The configuration starts disabled, and no local sample replaces a failed or unconfigured Data 360 result. Actual ingestion and configuration are required before demonstrating connected enrichment.
+`SupportData360Controller` uses admin-configured schema names and current authorized case relationships to query Data 360 through `ConnectApi.CdpQuery.queryAnsiSqlV2`. The query is bounded to the exact account number and normalized contact email, with two rows maximum so ambiguity can be detected. `SupportData360Action` exposes the same result to the agent. The connection is deployed separately and enabled for the verified Northstar DLO. No local sample replaces a failed or unconfigured Data 360 result. A custom DMO and mapping also exist; direct DMO retrieval has returned the real profile. Identity resolution and vector search are outside this implementation.
+
+## Verified integration and test boundaries
+
+The published Prompt Builder request sets Salesforce's registered `PromptBuilderPreview` application name, following [Salesforce's Apex workshop](https://developer.salesforce.com/workshops/agentforce-workshop/prompt-builder/5-invoke-with-apex-and-lwc). It uses actual selected Case and Guide records. The template model is `sfdc_ai__DefaultOpenAIGPT4OmniMini`; agent reasoning uses the org-managed model configuration.
+
+Production provider gateways always call native Salesforce APIs. Private `@TestVisible` gateway fields permit explicit unit-test doubles; they are not remotely callable configuration switches, and live/browser runners do not substitute responses. Domain operation failures use a catchable Apex exception so Flow and Agentforce can return failures outside an Aura request. The LWC confirmation boundary translates domain errors for display.
+
+Data 360 access uses the operator's existing data-space access plus application-side exact CRM linkage. This demo does not prove Data 360 row-level entitlement isolation for arbitrary other callers. Tool actions validate accessible cases, but do not cryptographically bind every requested case ID to the chat selection. These are explicit production-hardening topics.

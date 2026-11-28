@@ -1,102 +1,79 @@
 # Customer Operations Agent
 
-**Northstar equipment support · Salesforce portfolio implementation**
+**Northstar equipment support · Salesforce FDE interview demo**
 
-![Customer Operations Agent architecture](docs/assets/overview.svg)
+A deployed Salesforce workspace combining real CRM cases, ingested Data 360 profiles, live Agentforce, source-linked Prompt Builder drafts, and Flow/Apex operations that require operator confirmation. All business data is synthetic, stored and retrieved through actual Salesforce services.
 
-A Salesforce support workspace for looking up customer cases, retrieving troubleshooting references, and preparing appointments, support notes, status updates, and human handoffs. Operators review an exact preview before committing a change.
+**[Open the deployed workspace](https://orgfarm-a59af1a731-dev-ed.develop.lightning.force.com/lightning/n/Support_Workspace)** — requires access to the learning org.
 
-Built on [Salesforce Pronto](https://github.com/trailheadapps/pronto), with the upstream source and Git history retained under the Apache 2.0 license. The equipment-support module is an additive customization; Pronto's food-delivery objects have not been relabeled as equipment records.
+![Deployed Northstar workspace](docs/reports/workspace-e2e.png)
 
-**Start with [the beginner setup guide](docs/START_HERE.md).** No paid hosting, external LLM API key, or credit card is needed for the intended learning setup. Salesforce AI features depend on your Developer Edition's included entitlements and quotas.
+Built from [Salesforce Pronto](https://github.com/trailheadapps/pronto), with upstream history and Apache 2.0 licensing retained. The equipment-support module adds its own objects and behavior alongside the original food-delivery source. See [attribution](docs/ATTRIBUTION.md).
 
-## Implementation status
+## Verified functionality
 
-**Deployed to a free Salesforce Developer Edition on November 27, 2026.** The core app and chat package are deployed, synthetic demo data is loaded, and **Customer Operations Agent v1 is published and active**. The Prompt Builder template is published. Automated tests and live conversation/evaluation runs remain deferred. See [deployment status](docs/DEPLOYMENT_STATUS.md).
-
-| Area | In this repository | Needs an org / follow-up |
+| Area | Deployed behavior | Evidence |
 | --- | --- | --- |
-| Customer and case context | Deployed Apex queries with explicit user mode; case selection in LWC | Exercise the user journey |
-| Support console | Deployed LWC; support permission set assigned | Open with `./bin/support open` |
-| Scheduling and CRM updates | Deployed services; synthetic cases, guides and slots loaded | Exercise booking/update/handoff behavior |
-| Operator confirmation | Pending operations, 15-minute expiry, owner checks, replay handling, case/slot locks | Runtime verification deferred |
-| Agentforce | Employee agent v1 published and active; chat deployed and permission set assigned | Open with `./bin/support chat`; runtime verification pending |
-| Flow | Autolaunched preparation flow with a fault path | Available to Flow Builder after core deploy |
-| Prompt Builder | Case + CRM-guide template published; draft controller/action added | Deploy the workspace upgrade; exercise generated responses |
-| Data 360 | Three profiles ingested; exact-case Apex query succeeded; adapter and verified connection metadata supplied | Complete workspace/connection deployment and model mapping; identity resolution/search remain later work |
-| Evaluation | Future work described in [scope and roadmap](docs/PROJECT_SCOPE.md) | No evaluation runs or measured success percentages |
+| LWC workspace | Shared case selection, live profile, chat, references, draft, actions and saved outcomes | Eight Chrome workflow checks passed |
+| CRM and Apex | User-mode record reads/writes; bounded lookup; note and status updates | Apex and live state assertions |
+| Flow | Console and agent invoke `Prepare_Support_Operation` | Real pending previews and confirmed outcomes |
+| Agentforce | Customer Operations Agent v2 active; actual managed execution in embedded chat | Real CRM/Data 360 responses and tool checks |
+| Prompt Builder | Published `Support_Grounded_Response`, actual Case + Guide inputs, source/version link | Native generation in API and browser |
+| Data 360 | Three ingested profiles; exact account/email retrieval; custom DMO mapped | Actual DLO and DMO query results |
+| Confirmation | Actor/expiry/version checks, stored preview, slot locks and replay outcome | 30 Apex tests passed; live replay checks |
 
-## Presentation workspace
+The [deployment and testing report](docs/reports/INTERVIEW_READINESS.md) records exact jobs, results, resolved failures, and limitations. This is a tested learning demo; no production deployment or 300-scenario accuracy result is claimed.
 
-The demo upgrade adds one workspace with shared case selection, embedded chat, source-linked Prompt Builder drafts, Flow-based preparation, operator confirmation, and a Data 360 profile connection.
+## Run the interview demo
 
 ```bash
 ./bin/support demo
 ```
 
-See the [5–7 minute presentation walkthrough](docs/demo/PRESENTATION.md) and [Data 360 demo setup](docs/DEMO_DATA360_SETUP.md). The upgraded workspace package is currently awaiting Salesforce metadata deployment while the org finishes Data Cloud setup. The enhanced core console/Flow path and published prompt template have deployed successfully. Data 360 has ingested the three CSV profiles, and a direct Apex query returned the real Summit Labs profile. The app connection awaits the workspace deployment; custom-model creation is blocked by Salesforce’s org metadata lock. No connected UI/agent result is claimed yet.
+Follow the [45-minute interview guide and live walkthrough](docs/demo/PRESENTATION.md). Start with a fresh `FDE DEMO` case, retrieve its real profile, ask the embedded agent for context, draft a source-backed response, and confirm an operation. Handoffs create open review requests; no live human transfer is implemented.
 
-## Quick start
+If AI is unavailable during the presentation, use the same console to retrieve actual CRM references and prepare/confirm real changes. Label this as the direct application path. It does not simulate an agent response.
 
-Create a free [Salesforce Developer Edition with Agentforce and Data 360](https://developer.salesforce.com/signup), activate your email, and install [Node.js 22+](https://nodejs.org/en/download) and the [Salesforce CLI](https://developer.salesforce.com/tools/salesforcecli).
+## Reproduce in a learning org
 
-From the project folder:
+Use [the setup guide](docs/START_HERE.md), [Agentforce guide](docs/AGENTFORCE.md), and [Data 360 setup](docs/DEMO_DATA360_SETUP.md). No external LLM key, paid hosting, or purchased credits were added. Included Developer Edition quotas and feature availability still apply.
 
 ```bash
 ./bin/support login
-./bin/support deploy
+./bin/support deploy-all
 ./bin/support permissions
-./bin/support seed
-./bin/support open
-```
-
-The core is intentionally independent of Pronto's site, Messaging, Headless Experience Layer, MCP server, and food-delivery data. Use the narrow deployment command above. A blanket project deployment includes the retained upstream packages and their additional prerequisites.
-
-To add the agent after the core works:
-
-```bash
-./bin/support deploy-ai
 ./bin/support ai-permissions
+./bin/support prompt-permissions
+./bin/support seed
 ./bin/support publish-ai
 ./bin/support activate-ai
-./bin/support chat
+./bin/support demo
 ```
 
-The publish helper temporarily selects the agent source package because Agentforce CLI resolves bundles in the default package. Grant agent access in Salesforce Setup if required by your org. See [Agentforce setup](docs/AGENTFORCE.md) for chat, prompt setup, and troubleshooting.
+Data 360 source upload, model mapping, and the verified connection are separate steps. Source deployment does not ingest the CSV. Do not blanket-deploy retained Pronto packages: they have additional site/Messaging prerequisites.
 
-## Walk through the first scenario
+## Verification
 
-1. Open **Customer Operations** from the Salesforce App Launcher, or use `./bin/support open`.
-2. Search for `Summit`. Select the case for **Summit Labs**, distinguishing it from **Summit Labs West**.
-3. Retrieve references with the issue tag `power`. Inspect the source guide number and version.
-4. Choose **Book support appointment**, select a future slot, and prepare a preview.
-5. Review the case number and UTC time. Confirm the exact preview, then inspect the appointment under **Recorded outcomes**.
-6. Prepare a support note or handoff reason and confirm it. A handoff is an open request for human review; it does not simulate a live human accepting a transfer.
-
-## Structure
-
-```text
-src-support/          Equipment-support objects, Apex, Flow, console, permissions
-src-support-ai/       Employee Agent Script, optional chat bridge and conversation state
-src-support-prompts/  Optional Prompt Builder Flex template
-scripts/support/     Synthetic data seed (Apex)
-data/support/        Synthetic external support profiles for later Data 360 setup
-bin/support          Beginner-friendly CLI entry point
-src-base/            Retained Salesforce Pronto core source
-src-site/            Retained Pronto support site (not required for this module)
-src-queues/          Retained Pronto queues
-src-headless/        Retained Pronto Headless Experience Layer source
-docs/                Setup, architecture, scope, learning path, attribution
+```bash
+./bin/support test-apex
+./bin/support verify-live
+./bin/support verify-agent
+./bin/support verify-browser
 ```
 
-## Design and limits
+The live checks create dedicated synthetic CRM cases and slots and invoke actual Salesforce AI/Data 360 services. Browser checks require Playwright and Chrome, as documented in [the readiness report](docs/reports/INTERVIEW_READINESS.md). Credentials, browser sessions, and detailed raw receipts stay under ignored `.local/`.
 
-The implementation follows Pronto's service/controller/invocable-action structure. Agent actions can read information and prepare an operation. The confirmation endpoint is available to the authenticated operator UI and is not registered as an agent action. Business data access uses user mode; internal pending-operation and conversation state use narrowly scoped system-mode access with actor checks.
+## Source map
 
-This first version targets a learning Developer Edition and an admin/demo operator. It does not provide production authorization hardening, appointment cancellation/rescheduling, live calendar integration, automatic queue routing, a complete knowledge retrieval system, or a bulk automation API. Interactive invocable adapters explicitly reject batches larger than one request. The supplied permission set includes business-object edits needed by the demo; it is not a production least-privilege role. Read [architecture and limitations](docs/ARCHITECTURE.md).
+| Directory | Purpose |
+| --- | --- |
+| `src-support` | Equipment objects, controllers/services, core LWC, Flow, permissions and service tests |
+| `src-support-ai` | Agent Script, shared workspace, chat bridge, Data 360/draft adapters and contract tests |
+| `src-support-prompts` | Published Prompt Builder Flex template |
+| `config/data360` | Separate verified source connection metadata |
+| `data/support` | Synthetic CSV and Data 360 model/mapping requests |
+| `scripts/support` | Seed and real-org verification runners |
+| `docs/reports` | Sanitized test evidence and deployed screenshot |
+| `src-base`, `src-site`, `src-queues`, `src-headless` | Retained Pronto source, outside the support deployment |
 
-## Attribution
-
-Based on [trailheadapps/pronto](https://github.com/trailheadapps/pronto), baseline `688614e240ce6f30740539ef0b438b4b724b0fba`. See [LICENSE.md](LICENSE.md), [attribution](docs/ATTRIBUTION.md), and the [preserved upstream README](docs/upstream/PRONTO_README.md). Original upstream CI workflows are archived under `docs/upstream/workflows/`; they require Salesforce-maintainer infrastructure and are not enabled for this customization.
-
-This is a learning implementation with synthetic data. Deployment and activation are recorded above; no production usage or 300-scenario/68%→89% evaluation result is claimed.
+Read [architecture and limits](docs/ARCHITECTURE.md) and [scope](docs/PROJECT_SCOPE.md). Identity resolution, semantic/vector search, live Omni-Channel routing, calendar integrations, appointment rescheduling, and production role hardening remain future work.

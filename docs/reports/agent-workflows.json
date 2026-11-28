@@ -1,0 +1,44 @@
+{
+  "kind": "native Agentforce tool chains",
+  "testDoubles": false,
+  "startedAt": "2026-11-28T03:50:41.337Z",
+  "checks": [
+    {
+      "name": "Create real application conversation for native tool checks",
+      "status": "PASS",
+      "evidence": {
+        "created": true
+      }
+    },
+    {
+      "name": "Native agent retrieves guide and executes Prompt Builder draft",
+      "status": "PASS",
+      "evidence": {
+        "text": "Here is a draft response for the NS-100 power case, based on the official support guide:\n\nDraft Response:\nThe issue with the NS-100 controller appears to be related to a power failure, as indicated by the status LED being off. Please confirm whether the status LED is lit and ensure that an approved power source is connected. If the problem persists, it may be necessary to arrange for further assistance.\n\nSource Guide Number: SUP-000000  \nVersion: 1.0\n\nMissing Information: Confirmation of the status LED and power source connection.\n\nWould you like to proceed with this draft or need further adjustments?"
+      }
+    },
+    {
+      "name": "Native agent invokes Flow to prepare an exact note without committing it",
+      "status": "PASS",
+      "evidence": {
+        "caseUnchanged": true,
+        "state": "Pending",
+        "operationId": "a01g700001NzbzNAAR",
+        "text": "A pending NOTE operation with the text \"Agent prepared interview note\" has been created for case 00001032. This action is not yet committed. To proceed, open the Support Console, select the case, refresh, review the pending operation, and confirm if appropriate.\n\nWould you like to prepare another action or need further assistance with this case?"
+      }
+    },
+    {
+      "name": "Operator confirmation commits the actual agent-prepared Flow operation",
+      "status": "PASS",
+      "evidence": {
+        "agentPreparedNoteSaved": true,
+        "outcome": "Support note added."
+      }
+    }
+  ],
+  "finishedAt": "2026-11-28T03:50:58.160Z",
+  "summary": {
+    "passed": 4,
+    "failed": 0
+  }
+}

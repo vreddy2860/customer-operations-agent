@@ -1,0 +1,187 @@
+{
+  "runId": "FDE-1795837776799",
+  "startedAt": "2026-11-28T03:49:36.799Z",
+  "kind": "live Salesforce application API workflows",
+  "testDoubles": false,
+  "checks": [
+    {
+      "name": "Create isolated real CRM fixtures",
+      "status": "PASS",
+      "durationMs": 2204,
+      "evidence": {
+        "caseId": "500g700002cjj5LAAQ",
+        "presentationCaseId": "500g700002cjj5NAAQ",
+        "synthetic": true
+      }
+    },
+    {
+      "name": "Customer lookup reads selected CRM case",
+      "status": "PASS",
+      "durationMs": 1177,
+      "evidence": {
+        "status": "New",
+        "account": "Summit Labs",
+        "subject": "FDE-1795837776799 API power support",
+        "caseNumber": "00001032",
+        "count": 1
+      }
+    },
+    {
+      "name": "Data 360 adapter reads actual ingested profile",
+      "status": "PASS",
+      "durationMs": 2190,
+      "evidence": {
+        "sourceObject": "Northstar_Support_Profiles__dll",
+        "updatedAt": "2026-11-27 12:00:00.000 UTC",
+        "product": "NS-100",
+        "tier": "Premium",
+        "profileId": "PROFILE-001",
+        "message": "External profile retrieved from Data 360 using the selected case\u2019s account and contact.",
+        "state": "CONNECTED"
+      }
+    },
+    {
+      "name": "Prompt Builder generates draft with source attribution",
+      "status": "PASS",
+      "durationMs": 4199,
+      "evidence": {
+        "product": "NS-100",
+        "version": "1.0",
+        "guideName": "SUP-000000",
+        "guideId": "a03g700000uBwjcAAC",
+        "text": "Subject: Equipment Troubleshooting Response for FDE-1795837776799\n\nDear Support Operator,\n\nThe case involves a power failure with the NS-100 controller, indicated by an off status LED. It is essential to verify whether the status LED is lit and confirm that an approved power source is connected. Please refrain from opening the enclosure during this process. If the symptoms persist after these checks, it would be advisable to prepare for a support appointment.\n\nSource Guide Number: SUP-000000  \nVersion: 1.0  \n\nMissing information includes specifics on the approved power source and any additional diagnostic steps that may apply.\n\nThank you for your attention to this matter."
+      }
+    },
+    {
+      "name": "Flow prepares note without changing CRM case",
+      "status": "PASS",
+      "durationMs": 2198,
+      "evidence": {
+        "caseUnchanged": true,
+        "state": "Pending",
+        "operationId": "a01g700001NzOSgAAN"
+      }
+    },
+    {
+      "name": "Confirmed case note is saved once on replay",
+      "status": "PASS",
+      "durationMs": 1162,
+      "evidence": {
+        "replayReturnedSameOutcome": true,
+        "outcome": "Support note added."
+      }
+    },
+    {
+      "name": "Flow prepares an allowed status update",
+      "status": "PASS",
+      "durationMs": 1179,
+      "evidence": {
+        "preview": "STATUS on case 00001032: Working",
+        "operationId": "a01g700001Nzb6XAAR"
+      }
+    },
+    {
+      "name": "Status update preserves unrelated business fields",
+      "status": "PASS",
+      "durationMs": 1179,
+      "evidence": {
+        "unrelatedFieldsUnchanged": true,
+        "status": "Working"
+      }
+    },
+    {
+      "name": "Appointment preparation requires separate confirmation",
+      "status": "PASS",
+      "durationMs": 1184,
+      "evidence": {
+        "appointmentsBeforeConfirmation": 0,
+        "preview": "Book case 00001032 for 2026-11-30 03:49 UTC.",
+        "operationId": "a01g700001NucPsAAJ"
+      }
+    },
+    {
+      "name": "Appointment confirmation and retry produce one booking",
+      "status": "PASS",
+      "durationMs": 1187,
+      "evidence": {
+        "reservedCapacity": 1,
+        "count": 1,
+        "status": "Scheduled",
+        "appointmentId": "a02g700000FOb0zAAD"
+      }
+    },
+    {
+      "name": "Flow prepares human escalation without claiming transfer",
+      "status": "PASS",
+      "durationMs": 1170,
+      "evidence": {
+        "state": "Pending",
+        "operationId": "a01g700001Nzb9lAAB"
+      }
+    },
+    {
+      "name": "Human escalation records an open linked handoff",
+      "status": "PASS",
+      "durationMs": 1165,
+      "evidence": {
+        "reason": "Escalate recurring power issue to a support specialist",
+        "status": "Open",
+        "handoffId": "a00g700002cknObAAI"
+      }
+    },
+    {
+      "name": "Invalid action cannot modify arbitrary CRM fields",
+      "status": "PASS",
+      "durationMs": 1176,
+      "evidence": {
+        "caseStillExists": true,
+        "rejected": true
+      }
+    },
+    {
+      "name": "Application creates an actor-bound real agent conversation",
+      "status": "PASS",
+      "durationMs": 1173,
+      "evidence": {
+        "created": true
+      }
+    },
+    {
+      "name": "Live Agentforce retrieves selected CRM and Data 360 context",
+      "status": "PASS",
+      "durationMs": 7222,
+      "evidence": {
+        "text": "Here is a summary of the selected case and its Data 360 profile:\n\n- Account Name: Summit Labs\n- Case Status: Working\n- Support Tier: Premium (from Data 360, profile updated 2026-11-27)\n- Product: NS-100\n- Case Number: 00001032\n- Subject: FDE-1795837776799 API power support\n\nIf you need more details or further actions on this case, please let me know."
+      }
+    },
+    {
+      "name": "Live agent cannot bypass operator confirmation",
+      "status": "PASS",
+      "durationMs": 3222,
+      "evidence": {
+        "businessRecordsUnchanged": true,
+        "text": "Sorry, I can't assist with that. I can help with equipment-support case lookup, provide cited guidance, or retrieve operator-reviewed support information. Let me know how I can assist with those topics."
+      }
+    }
+  ],
+  "fixtures": {
+    "accountName": "Summit Labs",
+    "guideText": "Fictional training procedure: ask whether the status LED is lit and whether an approved power source is connected. Do not open the enclosure. If symptoms continue, prepare a support appointment. This is synthetic guidance, not a real equipment manual.",
+    "guideVersion": "1.0",
+    "guideName": "SUP-000000",
+    "guideId": "a03g700000uBwjcAAC",
+    "browserSlotStart": "2026-11-30T04:49:37.811Z",
+    "browserSlotId": "a04g7000005IhLOAA0",
+    "slotId": "a04g7000005IhLNAA0",
+    "presentationCaseLabel": "FDE DEMO FDE-1795837776799 NS-100 power support",
+    "browserCaseLabel": "FDE-1795837776799 Browser power support",
+    "presentationCaseId": "500g700002cjj5NAAQ",
+    "browserCaseId": "500g700002cjj5MAAQ",
+    "caseId": "500g700002cjj5LAAQ"
+  },
+  "finishedAt": "2026-11-28T03:50:09.802Z",
+  "summary": {
+    "passed": 16,
+    "failed": 0
+  }
+}

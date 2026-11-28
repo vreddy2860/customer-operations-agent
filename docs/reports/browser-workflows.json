@@ -1,0 +1,77 @@
+{
+  "kind": "real Salesforce UI in Chrome",
+  "testDoubles": false,
+  "startedAt": "2026-11-28T03:49:44.663Z",
+  "checks": [
+    {
+      "name": "Open deployed unified LWC workspace",
+      "status": "PASS",
+      "evidence": {
+        "url": "https://orgfarm-a59af1a731-dev-ed.develop.lightning.force.com/lightning/n/Support_Workspace"
+      }
+    },
+    {
+      "name": "LWC selects real customer and shows ingested Data 360 profile",
+      "status": "PASS",
+      "evidence": {
+        "caseId": "500g700002cjj5MAAQ",
+        "profileId": "PROFILE-001",
+        "tier": "Premium"
+      }
+    },
+    {
+      "name": "LWC invokes actual Prompt Builder and displays source-linked draft",
+      "status": "PASS",
+      "evidence": {
+        "guide": "SUP-000000",
+        "version": "1.0",
+        "text": "Subject: Troubleshooting NS-100 Controller Power Failure\n\nDear Support Operator,\n\nFor the reported issue with the NS-100 controller, please confirm whether the status LED is lit. Additionally, ensure that an approved power source is connected to the device. If the LED remains off and the issue persists, it is advisable to prepare for a support appointment.\n\nSource Guide Number: SUP-000000  \nVersion: 1.0  \n\nMissing Information: None. \n\nThank you for your attention to this matter."
+      }
+    },
+    {
+      "name": "Browser confirms a Flow-prepared case note and verifies CRM",
+      "status": "PASS",
+      "evidence": {
+        "noteSaved": true
+      }
+    },
+    {
+      "name": "Browser confirms an allowed case status update",
+      "status": "PASS",
+      "evidence": {
+        "status": "Working"
+      }
+    },
+    {
+      "name": "Browser appointment requires confirmation and saves the exact slot",
+      "status": "PASS",
+      "evidence": {
+        "status": "Scheduled",
+        "slotId": "a04g7000005IhLOAA0",
+        "appointmentId": "a02g700000FOb2bAAD"
+      }
+    },
+    {
+      "name": "Browser confirms human escalation as an open request",
+      "status": "PASS",
+      "evidence": {
+        "reason": "Browser escalation for specialist review",
+        "status": "Open",
+        "handoffId": "a00g700002cknQDAAY"
+      }
+    },
+    {
+      "name": "Embedded LWC chat executes live Agentforce with shared context",
+      "status": "PASS",
+      "evidence": {
+        "text": "You\n\nSummarize this selected case and its actual Data 360 support tier and product. Make no changes.\n\nAgent\n\nHere is a summary of the selected case (case number 00001033):\n\n- Product: NS-100\n- Support Tier (Data 360): Premium\n- Data 360 profile state: CONNECTED (profile last updated 2026-11-27 12:00 UTC)\n\nIf you need more details or a specific action on this case, let me know how you'd like to proceed."
+      }
+    }
+  ],
+  "url": "https://orgfarm-a59af1a731-dev-ed.develop.lightning.force.com/lightning/n/Support_Workspace",
+  "finishedAt": "2026-11-28T03:50:13.848Z",
+  "summary": {
+    "passed": 8,
+    "failed": 0
+  }
+}

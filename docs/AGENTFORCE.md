@@ -1,6 +1,6 @@
 # Agentforce and Prompt Builder setup
 
-The current learning org has the core and chat packages deployed, both custom permission sets assigned, and **Customer Operations Agent v1 active**. The prompt template is published; live conversational behavior has not been tested. For a fresh org, complete the [core app](START_HERE.md) first. You should be able to find a case and commit an operator-reviewed appointment before adding AI.
+The current learning org has the core and chat packages deployed, both custom permission sets assigned, and **Customer Operations Agent v2 active**. The prompt template is published and actual generation is verified; real managed conversations, CRM/Data 360 retrieval, and embedded LWC chat have passed live checks. For a fresh org, complete the [core app](START_HERE.md) first. You should be able to find a case and commit an operator-reviewed appointment before adding AI.
 
 ## Enable the free org features
 
@@ -36,7 +36,7 @@ The bundle uses the current Pronto Agent Script format and project API 68.0. If 
 
 Never add the `confirm` controller method as an agent action. Human confirmation happens through Support Console.
 
-If creating the agent in Builder, use five topics: customer context, troubleshooting references, scheduling, case updates, and human handoff. Attach only the relevant subset of these four actions. Copy the behavior instructions from the committed `.agent` source: explicit identity, relevant evidence, clarification, exact slots, and no completed-write claims from preparation.
+If creating the agent in Builder, use five topics: customer context, troubleshooting references, scheduling, case updates, and human handoff. Attach only the relevant subset of these six actions. Copy the behavior instructions from the committed `.agent` source: explicit identity, relevant evidence, clarification, exact slots, and no completed-write claims from preparation.
 
 ## Open chat
 
@@ -66,13 +66,13 @@ The separate Flex template accepts an accessible **Case** and **Support Guide**.
 ./bin/support deploy-prompts
 ```
 
-In **Setup → Prompt Builder**, open **Support Grounded Response**. Assign the built-in Prompt Builder management/use permissions to your admin operator if Salesforce requests them. Select a model available in the free org if the sample model is unavailable. Preview using the seeded power case and power guide, then publish/activate the version when ready.
+In **Setup → Prompt Builder**, open **Support Grounded Response**. For invocation, the current operator uses the narrow `EinsteinGPTPromptTemplateUser` permission set. Template management is a separate administrative task. Select a model available in the free org if the sample model is unavailable. Preview using the seeded power case and power guide, then publish/activate the version when ready.
 
 If model availability prevents metadata deployment, create a Flex template in Prompt Builder with Case input `supportCase` and Support_Guide__c input `guide`, and copy the prompt content from `src-support-prompts/main/default/genAiPromptTemplates/Support_Grounded_Response.genAiPromptTemplate-meta.xml`.
 
 The template tells the model to use relevant supplied evidence, name the guide/version, surface missing context, and avoid claims of completed writes. It is a CRM-grounded draft template. Citation text in an answer is not a verified evidence-support score.
 
-To use it as an agent action, create a prompt-template action referencing the published template, then add it to the agent's troubleshooting topic in Builder. Map the exact case and relevant guide from previous lookups. The presentation upgrade also exposes the template through `SupportDraftAction`; its committed Agent Script includes that action. A direct prompt-template action is an optional alternative. Retrieve your edited agent metadata into source control afterward so the repository reflects the org.
+To use it as an agent action, create a prompt-template action referencing the published template, then add it to the agent's troubleshooting topic in Builder. Map the exact case and relevant guide from previous lookups. The deployed application exposes the template through `SupportDraftAction`; its committed Agent Script includes that action. A direct prompt-template action is an optional alternative. Retrieve your edited agent metadata into source control afterward so the repository reflects the org.
 
 ## Troubleshooting
 

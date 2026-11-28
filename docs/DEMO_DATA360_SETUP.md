@@ -1,3 +1,5 @@
+> Current org: setup is complete; ingestion, custom model mapping and real retrieval are verified. Do not recreate the stream. See [actual schema and evidence](DATA_360.md). The instructions below are for another org.
+
 # Data 360 presentation setup
 
 The demo uses three synthetic external support profiles. Org enablement alone is not profile ingestion. Wait for **Set Up Your Data Cloud Instance** to finish, including its model/package/metadata steps.
@@ -35,7 +37,7 @@ The console calls this controller for the profile card. The agent uses the same 
 
 ## Model mapping for the presentation
 
-After the DLO has actual records, create a custom profile DMO and map the six source columns into clearly named fields. Keep profile ID as the primary key and retain the CRM account number, email, source timestamp, and source links. Point the app configuration at the verified DMO after mapping is complete.
+After the DLO has actual records, create a custom profile DMO and map the six source columns into clearly named fields. Keep profile ID as the primary key and retain the CRM account number, email, source timestamp, and source links. The current application keeps its verified DLO connection; the mapped DMO is independently queryable. Changing the connection to a DMO requires updating all configured field names together and rerunning retrieval checks.
 
 This demonstrates ingestion, DLO/DMO mapping, and authorized context retrieval. It does not by itself establish configured identity resolution, semantic search, or a unified-person model. Add those as separate milestones with their own real artifacts.
 
@@ -45,6 +47,6 @@ The default data-space API is accessible using the existing learning-org user af
 
 ## Current source evidence
 
-The current source stream is `Northstar_Support_Profiles`, the DLO is `Northstar_Support_Profiles__dll`, and ingestion reported **SUCCESS with three records**. An Apex `ConnectApi.CdpQuery.queryAnsiSqlV2` read for account `NS-DEMO-001` and contact `ns-demo-001@example.test` returned profile `PROFILE-001`, tier `Premium`, product `NS-100`, and the source timestamp. This establishes real source ingestion and query access; it is not a full UI, agent, or evaluation test.
+The current source stream is `Northstar_Support_Profiles`, the DLO is `Northstar_Support_Profiles__dll`, and ingestion reported **SUCCESS with three records**. An Apex `ConnectApi.CdpQuery.queryAnsiSqlV2` read for account `NS-DEMO-001` and contact `ns-demo-001@example.test` returned profile `PROFILE-001`, tier `Premium`, product `NS-100`, and the source timestamp. Separate live and Chrome checks now establish actual adapter, UI and managed-agent retrieval; see the readiness report.
 
-The six actual source field API names are `profile_id__c`, `crm_account_number__c`, `contact_email__c`, `support_tier__c`, `product__c`, and `updated_at__c`. The separate connection metadata uses those verified names. A custom DMO definition and mapping request are versioned in `data/support/data360/`; model/mapping creation must complete before describing that part as deployed. The first creation request returned `DB_SAVE_FAILED` / `OrgAdminLock` while Salesforce initialization held the org metadata lock; it must be checked and retried after setup finishes.
+The six actual source field API names are `profile_id__c`, `crm_account_number__c`, `contact_email__c`, `support_tier__c`, `product__c`, and `updated_at__c`. The separate connection metadata uses those verified names. A custom DMO definition and mapping request are versioned in `data/support/data360/`; both are now deployed, and a direct DMO query returned the expected profile. The initial `OrgAdminLock` was resolved after Data Cloud provisioning completed; deployments resumed only after the queued job succeeded.

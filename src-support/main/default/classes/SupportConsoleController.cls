@@ -30,7 +30,12 @@ public with sharing class SupportConsoleController {
             String.valueOf(interview.getVariableValue('recordsJson')), Pending_Operation__c.class);
     }
     @AuraEnabled
-    public static String confirm(Id operationId) { return SupportOperationService.confirm(operationId); }
+    public static String confirm(Id operationId) {
+        try { return SupportOperationService.confirm(operationId); }
+        catch (SupportOperationService.SupportOperationException error) {
+            throw new AuraHandledException(error.getMessage());
+        }
+    }
     @AuraEnabled
     public static void reject(Id operationId) { SupportOperationService.reject(operationId); }
 }

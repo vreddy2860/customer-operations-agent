@@ -5,7 +5,7 @@ public with sharing class SupportData360Controller {
         SupportContextService.requireCase(caseId);
         Map<String,Object> result = new Map<String,Object>{'state'=>'SETUP_REQUIRED',
             'message'=>'Customer enrichment is not connected yet. Current case information remains available.'};
-        Support_Data360_Config__mdt config = Support_Data360_Config__mdt.getInstance('Default');
+        Support_Data360_Config__mdt config = configOverride != null ? configOverride : Support_Data360_Config__mdt.getInstance('Default');
         if (config == null || config.Enabled__c != true) return result;
         List<Case> cases = [SELECT Account.AccountNumber, Contact.Email FROM Case WHERE Id=:caseId WITH USER_MODE LIMIT 1];
         if (cases.isEmpty() || cases[0].Account == null || cases[0].Contact == null ||
@@ -25,8 +25,7 @@ public with sharing class SupportData360Controller {
                 ' AS product, ' + identifier(config.Updated_Field__c) + ' AS updated_at FROM ' + objectName +
                 ' WHERE ' + identifier(config.Account_Field__c) + ' = ' + accountNumber +
                 ' AND LOWER(' + identifier(config.Email_Field__c) + ') = ' + contactEmail + ' LIMIT 2';
-            ConnectApi.CdpQueryOutputV2 queryResult = ConnectApi.CdpQuery.queryAnsiSqlV2(input);
-            Map<String,Object> payload = (Map<String,Object>)JSON.deserializeUntyped(JSON.serialize(queryResult));
+            Map<String,Object> payload = gateway.query(input.sql);
             List<Object> rows = (List<Object>)payload.get('data');
             if (rows == null || rows.isEmpty()) {
                 result.put('state','NOT_FOUND'); result.put('message','No ingested external profile matches this case’s exact account and contact.');
@@ -64,4 +63,14 @@ public with sharing class SupportData360Controller {
     }
     private static String literal(String value) { return '\'' + value.replace('\'','\'\'') + '\''; }
     private class ProfileException extends Exception {}
+
+    public interface QueryGateway { Map<String,Object> query(String sql); }
+    @TestVisible private static QueryGateway gateway = new SalesforceQueryGateway();
+    @TestVisible private static Support_Data360_Config__mdt configOverride;
+    private class SalesforceQueryGateway implements QueryGateway {
+        public Map<String,Object> query(String sql) {
+            ConnectApi.CdpQueryInput input = new ConnectApi.CdpQueryInput(); input.sql=sql;
+            return (Map<String,Object>)JSON.deserializeUntyped(JSON.serialize(ConnectApi.CdpQuery.queryAnsiSqlV2(input)));
+        }
+    }
 }

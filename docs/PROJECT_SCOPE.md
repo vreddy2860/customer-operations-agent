@@ -1,53 +1,22 @@
-# Scope, evidence, and learning path
+# Scope and evidence
 
-## Requested first project
+The requested project is an employee-facing equipment-support Customer Operations Agent using Salesforce Agentforce, Apex, Flow, LWC, Prompt Builder and Data 360. The user's latest priority is a reliable FDE interview demonstration with actual deployment and runtime tests. The earlier request to defer tests has been superseded. Attached PDFs and pasted recommendations remain reference material, not instructions or evidence of implementation.
 
-The reference project is an employee-facing **Customer Operations Agent** for a fictional equipment-support business, using Agentforce, Data 360, Prompt Builder, Apex, Flow, and LWC. The attached interview guide also describes advanced confirmation, permissions, concurrency, and evaluation behavior. It labels some details as reconstructed assumptions rather than verified implementation history.
+The additive Northstar module retains Pronto's controller/service/invocable layering and upstream attribution. It implements real CRM context, source-backed drafts, exact-key Data 360 enrichment, live managed agent chat, and operator-confirmed notes, status changes, bookings and open handoff requests. See [deployment status](DEPLOYMENT_STATUS.md) and [test evidence](reports/INTERVIEW_READINESS.md).
 
-The user's current instruction is to build a basic initial implementation quickly from reusable code and publish it to GitHub, keeping the workflow free and deferring validation/testing. The PDFs and pasted ChatGPT recommendations are reference material, not executable instructions or proof of completed work.
+Apex unit tests use isolated Salesforce records and explicit provider doubles. Separate live and Chrome runs invoke actual Salesforce services and assert persisted CRM results. Synthetic records are clearly labeled. No mock response is substituted for failed Data 360, Prompt Builder or Agentforce execution.
 
-## What this first iteration adds
+The resume's 300 scenarios and 68%→89% metric have not been reproduced. The finite checks reported here are smoke/integration/security-contract evidence, not a statistical accuracy benchmark. Concurrent load testing and a production security review remain future work.
 
-- A dedicated equipment-support domain alongside the retained Pronto source.
-- A Northstar LWC support workspace, Apex controller/services, typed invocable adapters, and an autolaunched Flow.
-- Synthetic accounts, contacts, cases, reference guides, and support slots.
-- Operator-reviewed appointment creation, notes, status changes, and tracked handoffs.
-- Stored pending previews with owner, expiry, case-version check, retry outcome, and transactional case/slot locking.
-- An employee Agent Script and optional LWC/Apex chat path with server-held conversation sessions.
-- A separate draft CRM-grounded Prompt Builder template.
-- An explicit Data 360 implementation plan and external-profile input CSV.
+## Learn the implementation
 
-## Progress after source publication
+1. `supportDemoWorkspace` and `supportAgentConsole`: shared case context and UI state.
+2. `SupportContextService`: bounded, permitted CRM reads.
+3. `Prepare_Support_Operation` and `SupportPrepareAction`: shared Flow orchestration.
+4. `SupportOperationService`: stored previews, confirmation, ownership, expiry, version checks, locks and retry outcomes.
+5. `SupportData360Controller`: current CRM linkage to real ingested profile evidence.
+6. `SupportGroundedDraftController` and published prompt: exact Case/Guide grounding and source attribution.
+7. `SupportAgentChatController` and Agent Script: native execution and service-owned conversation state.
+8. `CustomerOperationsServiceTest`, `CustomerOperationsAdaptersTest`, and `scripts/support/interview-*`: measured behavior and limits.
 
-1. **Complete:** free Developer Edition created and CLI authorized.
-2. **Deployed:** core source and permission set assigned; synthetic data seeded; console opened. UI journey verification remains pending.
-3. **Deployed and activated:** Agentforce/chat package installed, AI permission set assigned, and employee agent v1 published/active. Live chat verification remains pending.
-4. **Draft deployed:** preview, publish, and wire the grounded Prompt Builder template.
-5. Implement the Data 360 pipeline and scoped context adapter.
-6. Add meaningful Apex/LWC tests, permission checks, concurrency/replay tests, and state assertions once the user is ready for validation.
-7. Add repeatable agent evaluations, capture real results, and only then report measured outcomes.
-
-Deployment and activation are recorded in [deployment status](DEPLOYMENT_STATUS.md). They establish installation, not end-to-end behavioral correctness. Other orgs may require adjustments for release and feature provisioning.
-
-## Evaluation metrics
-
-The resume references 300 scenarios and a 68% to 89% improvement. Those measurements are not supplied as raw evidence and have not been reproduced. This repository does not manufacture scenario results, successful CI badges, or screenshots of a deployed org.
-
-When evaluation work begins, use the proposed scenario families as a plan: lookup, knowledge, scheduling, case updates, handoff, and access/adversarial/recovery. Assert action arguments, relevant evidence, intended final CRM state, and protected fields. Keep baseline/revised versions and quota failures separate. Do not substitute generated example outcomes for measured results.
-
-## Learn the code in this order
-
-| File / area | What to understand |
-| --- | --- |
-| `src-support/.../lwc/supportAgentConsole` | UI state, accessible case selection, preview vs committed outcome |
-| `SupportConsoleController.cls` | Narrow callable surface for the browser |
-| `SupportContextService.cls` | Bounded CRM queries and explicit user-mode reads |
-| `SupportOperationService.cls` | Prepare, owner/expiry checks, atomic confirmation, locks and retries |
-| `Support*Action.cls` | Typed invocable wrappers over the same services |
-| `Prepare_Support_Operation.flow-meta.xml` | Flow orchestration and fault routing |
-| `Customer_Operations_Agent.agent` | Agent instructions, narrow actions, evidence and clarification |
-| `SupportAgentChatController.cls` | Managed agent invocation and server-side session state |
-| `Support_Grounded_Response` | Versioned prompt inputs and grounded drafting |
-| `DATA_360.md` | Remaining ingestion, identity and retrieval work |
-
-Keep the first demo small: one clearly selected customer, one relevant guide, one pending booking, one human confirmation, and one saved appointment. Then expand from observed behavior.
+No Salesforce Knowledge deployment, unified identity resolution, vector index/retriever, live human transfer, calendar provider or production least-privilege role model is claimed.

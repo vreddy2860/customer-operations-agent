@@ -19,7 +19,12 @@ fi
 SUPPORT_ORG="${SUPPORT_ORG_ALIAS:-customer-ops}"
 case "${1:-help}" in
   login) "$SUPPORT_SF" org login web --alias "$SUPPORT_ORG" ;;
-  deploy) "$SUPPORT_SF" project deploy start --source-dir src-support --target-org "$SUPPORT_ORG" --test-level NoTestRun --wait 20 ;;
+  deploy) "$SUPPORT_SF" project deploy start --source-dir src-support --target-org "$SUPPORT_ORG" --test-level RunSpecifiedTests --tests CustomerOperationsServiceTest --wait 20 ;;
+  deploy-all) "$SUPPORT_SF" project deploy start --source-dir src-support --source-dir src-support-ai --source-dir src-support-prompts --target-org "$SUPPORT_ORG" --test-level RunSpecifiedTests --tests CustomerOperationsServiceTest --tests CustomerOperationsAdaptersTest --wait 20 ;;
+  test-apex) "$SUPPORT_SF" apex run test --class-names CustomerOperationsServiceTest --class-names CustomerOperationsAdaptersTest --target-org "$SUPPORT_ORG" --code-coverage --result-format human --wait 20 ;;
+  verify-live) SUPPORT_ORG_ALIAS="$SUPPORT_ORG" SUPPORT_SF_BIN="$SUPPORT_SF" node scripts/support/interview-live-checks.mjs ;;
+  verify-agent) SUPPORT_ORG_ALIAS="$SUPPORT_ORG" SUPPORT_SF_BIN="$SUPPORT_SF" node scripts/support/interview-agent-checks.mjs ;;
+  verify-browser) SUPPORT_ORG_ALIAS="$SUPPORT_ORG" SUPPORT_SF_BIN="$SUPPORT_SF" node scripts/support/interview-browser-checks.mjs ;;
   seed) "$SUPPORT_SF" apex run --file scripts/support/seed.apex --target-org "$SUPPORT_ORG" ;;
   open) "$SUPPORT_SF" org open --target-org "$SUPPORT_ORG" --path lightning/n/Support_Console ;;
   flows) "$SUPPORT_SF" org open --target-org "$SUPPORT_ORG" --path lightning/setup/Flows/home ;;
@@ -34,5 +39,5 @@ case "${1:-help}" in
   deploy-prompts) "$SUPPORT_SF" project deploy start --source-dir src-support-prompts --target-org "$SUPPORT_ORG" --test-level NoTestRun --wait 20 ;;
   permissions) "$SUPPORT_SF" org assign permset --name Customer_Operations_Support --target-org "$SUPPORT_ORG" ;;
   ai-permissions) "$SUPPORT_SF" org assign permset --name Customer_Operations_AI --target-org "$SUPPORT_ORG" ;;
-  *) echo 'Usage: ./bin/support {login|deploy|permissions|seed|open|demo|flows|data360|connect-data360|prompt-permissions|chat|deploy-ai|ai-permissions|publish-ai|activate-ai|deploy-prompts}' ;;
+  *) echo 'Usage: ./bin/support {login|deploy|deploy-all|test-apex|verify-live|verify-agent|verify-browser|permissions|seed|open|demo|flows|data360|connect-data360|prompt-permissions|chat|deploy-ai|ai-permissions|publish-ai|activate-ai|deploy-prompts}' ;;
 esac

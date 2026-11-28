@@ -1,6 +1,8 @@
+> Current org: [the unified demo is deployed](DEPLOYMENT_STATUS.md). These are fresh-org setup instructions; you do not need to recreate your accounts or org.
+
 # Start here: your first Salesforce project
 
-The current workspace is connected to the free Developer Edition: core/chat deployment, synthetic seed, permission assignments, and employee-agent activation are complete. Use `./bin/support open` for the core console or `./bin/support chat` for agent chat. Tests and live conversation runs are still deferred. See [deployment status](DEPLOYMENT_STATUS.md).
+The current workspace is connected to the free Developer Edition: core/chat deployment, synthetic seed, permission assignments, and employee-agent activation are complete. Use `./bin/support open` for the core console or `./bin/support chat` for agent chat. The unified workspace, actual Data 360 retrieval, Prompt Builder and live conversations have passed Apex/live/browser verification. Use `./bin/support demo` for the integrated presentation. See [deployment status](DEPLOYMENT_STATUS.md).
 
 For a fresh setup, the fastest route is: GitHub source → free Developer Edition → core support app → Agentforce → optional Prompt Builder → Data 360. You can publish source before creating an org. A live Salesforce demo needs the org.
 
@@ -25,7 +27,7 @@ On a fresh computer, install:
 3. VS Code (optional but useful): https://code.visualstudio.com
 4. VS Code **Salesforce Extension Pack** and **Agentforce DX** extension when you reach the agent stage.
 
-There is no need to run `npm install` for the initial Salesforce source deploy. The root Node dependencies are retained upstream lint/test tools, and tests are deferred.
+There is no need to run `npm install` for the initial Salesforce source deploy. The root Node dependencies are retained upstream lint/test tools, and are not required by the native Salesforce test runners.
 
 ## 3. Connect your org
 
@@ -48,7 +50,7 @@ Use a dedicated new learning org. Do not point the seed script at an employer or
 ./bin/support open
 ```
 
-Run each command only after the previous command succeeds. Deployment uses `NoTestRun` for this learning org, as requested for the initial iteration. It does not bypass Salesforce's deployment requirements, and production deployments have different requirements.
+Run each command only after the previous command succeeds. The core deployment runs its service test class. Use `./bin/support deploy-all` for an atomic core + AI + prompt installation with both Apex test classes. Production deployments have additional requirements.
 
 The seed creates synthetic accounts, contacts, cases, guide records, and eight future one-hour slots. Re-running preserves case changes, appointments, and existing slot reservations. Guides are updated by stable external keys. Newly dated slots are added as needed. It is a demo seed, not a concurrent migration tool.
 
@@ -81,9 +83,9 @@ Data 360 needs the actual source upload and connection step in [DEMO_DATA360_SET
 
 Follow [AGENTFORCE.md](AGENTFORCE.md). Enable Einstein and Agentforce, deploy the optional agent package, activate the employee agent, assign permissions, and start a conversation. That stage uses included Salesforce AI resources and is subject to your org's limits. Do not add paid credits or external model keys for this project.
 
-## 7. Add Data 360 later
+## 7. Connect Data 360
 
-Follow [DATA_360.md](DATA_360.md) after the core and agent are usable. The CSV and design are included, but ingesting it is not an automatic part of `seed`. Data 360 cannot be claimed as implemented just because a CSV exists.
+The current learning org already has successful ingestion, mapping and real profile retrieval. For a fresh org, follow [DEMO_DATA360_SETUP.md](DEMO_DATA360_SETUP.md). Ingestion is separate from `seed`; use actual stream/schema names. See [current evidence](reports/INTERVIEW_READINESS.md).
 
 ## Common first-run issues
 
