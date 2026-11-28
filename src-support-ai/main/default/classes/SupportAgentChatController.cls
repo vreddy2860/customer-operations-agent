@@ -12,7 +12,7 @@ public with sharing class SupportAgentChatController {
         Case selected = SupportContextService.requireCase(caseId);
         if (String.isBlank(message) || message.length() > 2000) throw new AuraHandledException('Enter 1–2000 characters.');
         List<Support_Conversation__c> conversations = [SELECT Id, Case__c, Session_Id__c FROM Support_Conversation__c
-            WHERE Id=:conversationId AND OwnerId=:UserInfo.getUserId() AND Case__c=:caseId LIMIT 1];
+            WHERE Id=:conversationId AND OwnerId=:UserInfo.getUserId() AND Case__c=:caseId WITH SYSTEM_MODE LIMIT 1];
         if (conversations.isEmpty()) throw new AuraHandledException('Start a new conversation for this case.');
         Support_Conversation__c conversation = conversations[0];
         // No DML or row locks before the managed agent call.

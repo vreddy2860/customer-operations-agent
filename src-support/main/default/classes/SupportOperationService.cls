@@ -35,7 +35,7 @@ public with sharing class SupportOperationService {
         requireOperator();
         List<Pending_Operation__c> records = [SELECT Id, OwnerId, Case__c, Slot__c, Kind__c,
             Payload__c, Case_Version__c, Expires__c, State__c, Result__c
-            FROM Pending_Operation__c WHERE Id = :operationId AND OwnerId = :UserInfo.getUserId() FOR UPDATE];
+            FROM Pending_Operation__c WHERE Id = :operationId AND OwnerId = :UserInfo.getUserId() WITH SYSTEM_MODE FOR UPDATE];
         if (records.isEmpty()) throw new AuraHandledException('Operation unavailable.');
         Pending_Operation__c operation = records[0];
         // Reauthorize current case access even on retries.
@@ -90,7 +90,7 @@ public with sharing class SupportOperationService {
     public static void reject(Id operationId) {
         requireOperator();
         List<Pending_Operation__c> operations = [SELECT Id, State__c FROM Pending_Operation__c
-            WHERE Id=:operationId AND OwnerId=:UserInfo.getUserId() FOR UPDATE];
+            WHERE Id=:operationId AND OwnerId=:UserInfo.getUserId() WITH SYSTEM_MODE FOR UPDATE];
         if (!operations.isEmpty() && operations[0].State__c == 'Pending') {
             operations[0].State__c='Canceled';
             update as system operations;
